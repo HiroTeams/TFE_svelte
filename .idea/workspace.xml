@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="b13219e1-ebe2-47e1-8dc4-64fe72fcd67d" name="Default Changelist" comment="" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="__layout" />
+        <option value="header.component" />
+        <option value="nav-link.component" />
+      </list>
+    </option>
+  </component>
+  <component name="ProjectId" id="ZbhPcyBtemEosHeGLWb8XswyWSP" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">
+    <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
+    <property name="WebServerToolWindowFactoryState" value="false" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/static/logo" />
+    <property name="nodejs_package_manager_path" value="npm" />
+    <property name="prettierjs.PrettierConfiguration.Package" value="C:\Users\123\Desktop\Site\HiroTeam_website\node_modules\prettier" />
+    <property name="ts.external.directory.path" value="C:\Users\123\Desktop\Site\HiroTeam_website\HiroTeam_website\node_modules\typescript\lib" />
+    <property name="vue.rearranger.settings.migration" value="true" />
+  </component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\123\Desktop\Site\HiroTeam_website\static\logo" />
+      <recent name="C:\Users\123\Desktop\Site\HiroTeam_website\static" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\123\Desktop\Site\HiroTeam_website\static\image" />
+      <recent name="C:\Users\123\Desktop\Site\HiroTeam_website\static" />
+      <recent name="C:\Users\123\Desktop\Site\HiroTeam_website\src" />
+      <recent name="C:\Users\123\Desktop\Site\HiroTeam_website\static\logo" />
+    </key>
+  </component>
+  <component name="RunManager" selected="npm.dev (1)">
+    <configuration name="dev (1)" type="js.build_tools.npm" temporary="true" nameIsGenerated="true">
+      <package-json value="$PROJECT_DIR$/package.json" />
+      <command value="run" />
+      <scripts>
+        <script value="dev" />
+      </scripts>
+      <node-interpreter value="project" />
+      <envs />
+      <method v="2" />
+    </configuration>
+    <configuration name="dev" type="js.build_tools.npm" temporary="true" nameIsGenerated="true">
+      <package-json value="$PROJECT_DIR$/HiroTeam_website/package.json" />
+      <command value="run" />
+      <scripts>
+        <script value="dev" />
+      </scripts>
+      <node-interpreter value="project" />
+      <envs />
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="npm.dev (1)" />
+        <item itemvalue="npm.dev" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="b13219e1-ebe2-47e1-8dc4-64fe72fcd67d" name="Default Changelist" comment="" />
+      <created>1291935636422</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1291935636422</updated>
+      <workItem from="1291935637453" duration="14531000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="WindowStateProjectService">
+    <state width="2525" height="328" key="GridCell.Tab.0.bottom" timestamp="1291950262360">
+      <screen x="0" y="0" width="2560" height="1400" />
+    </state>
+    <state width="2525" height="328" key="GridCell.Tab.0.bottom/0.0.2560.1400/-2560.219.2560.1400@0.0.2560.1400" timestamp="1291950262360" />
+    <state width="2525" height="328" key="GridCell.Tab.0.center" timestamp="1291950262360">
+      <screen x="0" y="0" width="2560" height="1400" />
+    </state>
+    <state width="2525" height="328" key="GridCell.Tab.0.center/0.0.2560.1400/-2560.219.2560.1400@0.0.2560.1400" timestamp="1291950262360" />
+    <state width="2525" height="328" key="GridCell.Tab.0.left" timestamp="1291950262360">
+      <screen x="0" y="0" width="2560" height="1400" />
+    </state>
+    <state width="2525" height="328" key="GridCell.Tab.0.left/0.0.2560.1400/-2560.219.2560.1400@0.0.2560.1400" timestamp="1291950262360" />
+    <state width="2525" height="328" key="GridCell.Tab.0.right" timestamp="1291950262360">
+      <screen x="0" y="0" width="2560" height="1400" />
+    </state>
+    <state width="2525" height="328" key="GridCell.Tab.0.right/0.0.2560.1400/-2560.219.2560.1400@0.0.2560.1400" timestamp="1291950262360" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="javascript">
+          <url>file://$PROJECT_DIR$/src/routes/index.svelte</url>
+          <line>76</line>
+          <properties lambdaOrdinal="-1" />
+          <option name="timeStamp" value="2" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="javascript">
+          <url>file://$PROJECT_DIR$/src/routes/index.svelte</url>
+          <line>19</line>
+          <properties lambdaOrdinal="-1" />
+          <option name="timeStamp" value="3" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="javascript">
+          <url>file://$PROJECT_DIR$/src/routes/index.svelte</url>
+          <line>194</line>
+          <properties lambdaOrdinal="-1" />
+          <option name="timeStamp" value="4" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+</project>
