@@ -20,7 +20,7 @@
 <div class="second-body overflow-hidden">
     <div class="second-body-content">
         <div class="second-body-content-left text-white">
-            <div class="text">
+            <div class="">
                 <h3>
                     Nous sommes <br>
                     une équipe qui vous accompagne
@@ -76,12 +76,12 @@
 
 </div>
 <div class="third-body overflow-hidden">
-    <div class="row ">
-        <div class="col-4">
+    <div class="third-body-content">
+        <div class="third-body-content-left">
             <img src="/image/customer-satisfaction-stock-photography-customer-service-customer-experience-term-227919cb3dfb0f4947a662a0f48c32e0.png"
                  class="satisfy">
         </div>
-        <div class="col-5 text-white d-flex justify-content-end">
+        <div class="third-body-content-right text-white">
             <div>
                 <h3>
                     Une satisfaction maximum !
@@ -137,10 +137,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-
     .first-body-content {
       position: relative;
-      clear: right;
       .hiroteam {
         margin-top: -75px;
       }
@@ -186,6 +184,7 @@
         .v {
           font-size: 40px;
           font-weight: bold;
+          cursor: pointer;
         }
       }
     }
@@ -203,18 +202,17 @@
     .second-body-content {
       padding-top: 35px;
       z-index: 1;
-      position: absolute;
-      width: 100%;
+      position: relative;
+      width: 80%;
       display: flex;
         height: 80%;
+      margin-right: auto;
+      margin-left: auto;
       .second-body-content-left {
         width: 50%;
         display: flex;
-        justify-content: end;
+        justify-content: center;
         align-items: center;
-        .text{
-
-        }
       }
 
       .second-body-content-right {
@@ -249,20 +247,28 @@
     background-color: #5C0009;
     margin-top: -10vh;
     position: relative;
-
-    .row {
+    .third-body-content {
       z-index: 1;
-      position: absolute;
-
-      .text-white {
-        margin-left: 15vw;
-        margin-top: 20vh;
+      position: relative;
+      height: 80%;
+      width: 80%;
+      margin-right: auto;
+      margin-left: auto;
+      display: flex;
+      .third-body-content-left{
+        width: 50%;
+        img {
+          max-width: 100%;
+          max-height: 100%;
+          margin-top: 14vh;
+          width: 400px;
+        }
       }
-
-      .satisfy {
-        margin-top: 10vh;
-        width: 400px;
-        margin-left: 15vw;
+      .third-body-content-right{
+        width: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
       }
     }
 
