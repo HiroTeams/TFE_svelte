@@ -2,11 +2,10 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="b13219e1-ebe2-47e1-8dc4-64fe72fcd67d" name="Default Changelist" comment="">
-      <change afterPath="$PROJECT_DIR$/src/lib/component/footer.component.svelte" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/lib/component/sub-navbar.component.svelte" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/routes/utilisateur/connexion.svelte" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/image/background/black_cube.jpg" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/routes/__layout.svelte" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/__layout.svelte" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/routes/index.svelte" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/index.svelte" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -20,10 +19,17 @@
         <option value="header.component" />
         <option value="nav-link.component" />
         <option value="footer.component.svelte" />
+        <option value="connexion" />
+        <option value="sub-navbar.component" />
       </list>
     </option>
   </component>
   <component name="Git.Settings">
+    <option name="PREVIOUS_COMMIT_AUTHORS">
+      <list>
+        <option value="Willy &lt;willydugang@gmail.com&gt;" />
+      </list>
+    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="ProjectId" id="ZbhPcyBtemEosHeGLWb8XswyWSP" />
@@ -48,6 +54,7 @@
       <recent name="C:\Users\123\Desktop\Site\HiroTeam_website\static" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/static/image/background" />
       <recent name="C:\Users\123\Desktop\Site\HiroTeam_website\static\image" />
       <recent name="C:\Users\123\Desktop\Site\HiroTeam_website\static" />
       <recent name="C:\Users\123\Desktop\Site\HiroTeam_website\src" />
@@ -91,12 +98,49 @@
       <option name="presentableId" value="Default" />
       <updated>1291935636422</updated>
       <workItem from="1291935637453" duration="14531000" />
-      <workItem from="1643897291436" duration="4071000" />
+      <workItem from="1643897291436" duration="4148000" />
+      <workItem from="1643966930700" duration="5040000" />
     </task>
+    <task id="LOCAL-00001" summary="css change">
+      <created>1643902162278</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1643902162278</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State>
+              <option name="FILTERS">
+                <map>
+                  <entry key="branch">
+                    <value>
+                      <list>
+                        <option value="origin/main" />
+                      </list>
+                    </value>
+                  </entry>
+                </map>
+              </option>
+            </State>
+          </value>
+        </entry>
+      </map>
+    </option>
+    <option name="oldMeFiltersMigrated" value="true" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="css change" />
+    <option name="LAST_COMMIT_MESSAGE" value="css change" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -119,7 +163,6 @@
         <line-breakpoint enabled="true" type="javascript">
           <url>file://$PROJECT_DIR$/src/routes/index.svelte</url>
           <line>243</line>
-          <properties lambdaOrdinal="-1" />
           <option name="timeStamp" value="5" />
         </line-breakpoint>
       </breakpoints>

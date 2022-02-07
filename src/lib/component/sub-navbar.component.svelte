@@ -1,0 +1,42 @@
+<script lang="ts">
+    import {page} from '$app/stores'
+
+    export let title = 'Connexion';
+    let currentUrl = $page.url.pathname.substring(1).split('/').join('    /    ');
+    export let navigation = currentUrl;
+
+</script>
+<div class="container">
+    <div class="left-side text-white">
+        <h1>{title}</h1>
+    </div>
+    <div class="right-side text-white">
+        <h3>{navigation}</h3>
+    </div>
+</div>
+
+<style lang="scss">
+  .text-white {
+    color: white;
+  }
+
+  .container {
+    width: 100%;
+    background-image: linear-gradient(to top, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url("/image/background/black_cube.jpg");
+    background-position: center;
+    background-repeat: repeat;
+    background-color: #B31C23;
+    border-bottom: solid 1px black;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .right-side {
+      margin-right: 34px;
+    }
+    .left-side{
+      margin-left: 34px;
+    }
+
+  }
+</style>
