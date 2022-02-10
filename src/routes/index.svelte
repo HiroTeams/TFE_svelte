@@ -34,8 +34,7 @@
             </div>
         </div>
         <div class="second-body-content-right">
-            <img src="/image/team.png"
-                 class="team" alt="team image">
+            <img src="/image/team.png" class="team" alt="team_image">
         </div>
     </div>
     <svg xmlns="http://www.w3.org/2000/svg" width="508.115" height="218.075" viewBox="0 0 508.115 218.075"
@@ -79,7 +78,7 @@
     <div class="third-body-content">
         <div class="third-body-content-left">
             <img src="/image/customer-satisfaction-stock-photography-customer-service-customer-experience-term-227919cb3dfb0f4947a662a0f48c32e0.png"
-                 class="satisfy">
+                 class="satisfy" alt="satisfait">
         </div>
         <div class="third-body-content-right text-white">
             <div>
@@ -125,8 +124,11 @@
 
   .text-white {
     color: white;
+    font-family: "SourceSansPro";
   }
-
+    .subTitle{
+      font-family: "SourceSansPro";
+    }
   .first-body {
     position: relative;
     color: #000;
@@ -283,4 +285,5 @@
     background: #5C0009;
     clip-path: polygon(0 100%, 100% 0, 0 0%, 0 10%);
   }
+
 </style>

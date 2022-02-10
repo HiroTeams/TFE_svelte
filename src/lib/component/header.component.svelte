@@ -88,6 +88,7 @@
         padding-right: 30px;
         cursor: pointer;
         display: flex;
+        font-family: "SyperMercadoOne";
       }
 
       .button:hover {
@@ -123,7 +124,7 @@
           margin-top: auto;
           margin-bottom: auto;
           margin-right: 15px;
-
+          font-family: "SyperMercadoOne";
         }
       }
     }
@@ -159,6 +160,7 @@
         align-items: center;
         border: unset;
         border-right: solid 1px black;;
+        border-left: black solid 2px;
         img {
           margin-left: 5px;
         }

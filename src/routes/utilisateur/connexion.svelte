@@ -1,70 +1,157 @@
-<script>
+<script lang="ts" context="module">
+    import type {Load} from '@sveltejs/kit';
+
+    export const load: Load = async ({url}) => {
+        const query = url.searchParams;
+        return {
+            props: {
+                justRegister: query.get('register') == 'true',
+                username: query.get('username') ?? ''
+            }
+        }
+    };
+
+</script>
+<script lang="ts">
     import SubNav from '$lib/component/sub-navbar.component.svelte';
+    import {isValidForm} from "../../lib/utils/dto-validation.util";
+    import {LoginDto} from "../../lib/dto/login.dto";
+
+    export let justRegister: boolean;
+    export let username: string;
+    export let errorsMessages = [];
+
+    export const onLogin = async (e) => {
+        errorsMessages = [];
+        justRegister = false;
+        const formData = new FormData(e.target);
+        const data = {};
+        for (let field of formData) {
+            const [key, value] = field;
+            data[key] = value;
+            document.getElementById(key).classList.remove('border-red');
+        }
+        const permanent = data["permanent"];
+        if(permanent){
+            delete data["permanent"];
+        }
+        const errors = await isValidForm(new LoginDto(data));
+        if (errors.length !== 0) {
+            for (const id of errors) {
+                document.getElementById(id).classList.add('shake', 'border-red');
+                setTimeout(() => {
+                    document.getElementById(id).classList.remove('shake');
+                }, 350)
+            }
+            return;
+        }
+        const submit = await fetch('/api/user/login' + (permanent ? '?permanent=true' : ''), {
+            method: 'post',
+            body: JSON.stringify(data)
+        });
+        const res = await submit.json();
+        if(res.status === 200){
+
+        } else {
+            errorsMessages = res.message;
+        }
+    }
 </script>
 <SubNav/>
 <div class="container">
     <div class="form">
         <div class="form-header text-white">
-            <h2 style="margin: 0">Connecte toi !</h2>
-            <p >Tu es nouveau ? <a href="/utilisateur/inscription">Inscris-toi ici.</a></p>
+            <h2 style="margin: 0;">Connecte toi !</h2>
+            <p class="text-light">Tu es nouveau ? <a href="/utilisateur/inscription" class="text-light">Inscris-toi
+                ici.</a></p>
         </div>
-        <div class="form-body">
+        <div class="form-body" on:submit|preventDefault={onLogin}>
             <form>
                 <ul class="form-control">
                     <label for="email" class="bold">Email/nom d'utilisateur</label>
-                    <input type="text" name="email" id="email" placeholder="Entrez votre email/nom d'utilisateur">
+                    <input type="text" name="email" id="email" placeholder="Entrer l'email/nom d'utilisateur" value="{username}">
                 </ul>
                 <ul class="form-control">
                     <label for="password" class="bold">Mot de passe</label>
-                    <input type="password" name="password" id="password" placeholder="Entrez mot de passer">
+                    <input type="password" name="password" id="password" placeholder="Entrer le mot de passer">
+                </ul>
+                <ul class="form-control-checkbox">
+                    <input type="checkbox" name="permanent" id="permanent" placeholder="Entrer le mot de passer">
+                    <label for="permanent">Rester connecter</label>
                 </ul>
                 <p class="font-14">
-                    Mot de passe oublié ? Clique ici.
+                    Mot de passe oublié ? <a href="/" class="text-black">Clique ici</a>.
                 </p>
-                <div class="submit-button">
-                    <p class="text-white">
+                <button type="submit" class="submit-button">
+                    <h2 class="text-white">
                         Connexion
-                    </p>
-                </div>
+                    </h2>
+                </button>
             </form>
         </div>
     </div>
+    {#if justRegister}
+        <div class="successRegisterContainer text-white">
+            <p>
+                Tu as bien crée ton compte ! Connecte toi pour continuer.
+            </p>
+        </div>
+    {/if}
+    {#if errorsMessages.length !== 0}
+        <div class="errorContainer text-white">
+            <p>
+                {#each errorsMessages as error}
+                    {error} <br>
+                {/each}
+            </p>
+        </div>
+    {/if}
 </div>
 
 <style lang="scss">
-  .font-14{
+  h2 {
+    font-family: "SyperMercadoOne" !important;
+  }
+
+  .font-14 {
     font-size: 14px;
   }
-  .bold{
-    font-weight: bold;
-  }
-  .text-white{
-    color: white;
-  }
+
   .container {
+    font-family: "SourceSansPro";
     height: 80vh;
-    background-color: #5C0009;
+    background: url("/image/background/dark_bg_pattern.png");
+    background-size: 150px;
     display: flex;
     justify-content: center;
     align-items: center;
+    flex-direction: column;
     margin: 0;
     box-shadow: 5px 5px 5px 0 rgba(0, 0, 0, 0.75);
 
     .form {
-      width: 500px;
+      z-index: 1;
+      width: 40vw;
       background-color: white;
       border-radius: 5px;
       padding-bottom: 20px;
+      box-shadow: 5px 5px 15px 5px rgba(0, 0, 0, 0.4);
+
       .form-header {
+        border-radius: 5px 5px 0 0;
         padding-right: 25px;
         padding-left: 25px;
         padding-top: 20px;
-
         border-bottom: solid 1px black;
-        background-image: linear-gradient(to top, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url("/image/background/red_cube.jpeg");
+        background-image: linear-gradient(to top, rgba(92, 0, 9, 0.2), rgba(92, 0, 9, 0.2)), url("/image/background/red_cube.jpeg");
+
+        p {
+          margin-top: 2px;
+        }
       }
 
       .form-body {
+        padding-top: 15px;
         padding-right: 25px;
         padding-left: 25px;
 
@@ -72,28 +159,81 @@
           display: flex;
           flex-direction: column;
           padding: 0;
-          label{
+
+          label {
             margin-bottom: 5px;
           }
-          input{
+
+          input {
             height: 30px;
             border-radius: 0;
-            border: solid 1px black;;
+            border: solid 1px maroon;
+          }
+
+          input:focus {
+            outline: none !important;
           }
         }
-        .submit-button{
+        .form-control-checkbox{
+          padding-left: 0;
+          display: flex;
+          align-items: center;
+          input{
+            margin-top: 5px;
+          }
+
+        }
+        .submit-button {
+          margin-top: 25px;
           width: 100%;
           height: 40px;
-          background-color: green;
+          background-color: #B31C23;
           display: flex;
           align-items: center;
           justify-content: center;
           cursor: pointer;
-          p{
+          border: unset;
+
+          p {
             text-align: center;
           }
         }
+
+        .submit-button:hover {
+          box-shadow: 2px 2px 5px 0px rgba(0, 0, 0, 0.2);
+        }
+      }
+    }
+    .successRegisterContainer{
+      width: 40vw;
+      background-color: green;
+      border-radius: 5px;
+      padding-bottom: 20px;
+      padding-top: 20px;
+      margin-top: -5px;
+      z-index: 0;
+      animation: translateDown 0.5s;
+      p {
+        padding-right: 25px;
+        padding-left: 25px;
+        margin: 0;
+      }
+    }
+    .errorContainer {
+      width: 40vw;
+      background-color: red;
+      border-radius: 5px;
+      padding-bottom: 20px;
+      padding-top: 20px;
+      margin-top: -5px;
+      z-index: 0;
+      animation: translateDown 0.5s;
+      p {
+        padding-right: 25px;
+        padding-left: 25px;
+        margin: 0;
       }
     }
   }
+
 </style>

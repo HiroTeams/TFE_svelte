@@ -21,10 +21,11 @@
   }
 
   .container {
+    font-family: "SourceSansPro";
     width: 100%;
-    background-image: linear-gradient(to top, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url("/image/background/black_cube.jpg");
-    background-position: center;
-    background-repeat: repeat;
+    background-image: linear-gradient(to top, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url("/image/background/minecraft§_bg.png");
+    background-position: 0px -400px;
+    background-size: cover;
     background-color: #B31C23;
     border-bottom: solid 1px black;
     display: flex;
