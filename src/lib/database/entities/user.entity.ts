@@ -1,6 +1,8 @@
 // @ts-ignore
-import {Column, Entity, PrimaryGeneratedColumn} from "typeorm";
+import {Column, Entity, ManyToOne, OneToMany, PrimaryGeneratedColumn} from "typeorm";
 import {UserRoleEnum} from "$lib/enum/user-role.enum";
+import {ArticleEntity} from "$lib/database/entities/article.entity";
+import {CategoryEntity} from "$lib/database/entities/category.entity";
 
 @Entity('user')// @ts-ignore
 export class UserEntity{
@@ -36,4 +38,16 @@ export class UserEntity{
         default: UserRoleEnum.CLIENT
     })
     role: string;
+
+    @OneToMany(
+        type => ArticleEntity,
+        (article) => article.user,
+        {
+            nullable: true,
+            cascade: ["remove"],
+            onDelete: 'CASCADE',
+            eager: true,
+        }
+    )
+    articles: ArticleEntity[];
 }

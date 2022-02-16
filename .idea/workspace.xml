@@ -26,36 +26,50 @@
     </select>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b13219e1-ebe2-47e1-8dc4-64fe72fcd67d" name="Default Changelist" comment="">
-      <change afterPath="$PROJECT_DIR$/.env" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/hooks/index.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/lib/database/entities/user.entity.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/lib/database/index.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/lib/dto/login.dto.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/lib/dto/register.dto.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/lib/enum/user-role.enum.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/lib/response/error.response.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/lib/response/success.response.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/lib/utils/dto-validation.util.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/routes/api/user/login.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/routes/api/user/register.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/routes/utilisateur/inscription.svelte" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/font/SourceSansPro-Regular.ttf" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/font/SupermercadoOne-Regular.ttf" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/image/background/dark_bg_pattern.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/image/background/light_bg_pattern.png" afterDir="false" />
+    <list default="true" id="b13219e1-ebe2-47e1-8dc4-64fe72fcd67d" name="Default Changelist" comment="Login/register">
+      <change afterPath="$PROJECT_DIR$/src/cdn/article-image/default_image.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/lib/component/seller-space/modal/add-article.modal.svelte" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/lib/component/seller-space/seller-articles.component.svelte" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/lib/component/utils/modal.component.svelte" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/lib/database/entities/article.entity.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/lib/database/entities/category.entity.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/lib/dto/add-article.dto.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/lib/dto/base-dto.abstact.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/lib/event/clickOutside.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/lib/front-service/auth.front-service.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/lib/front-service/shop.front-service.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/lib/model/user/simple-user.model.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/lib/response/redirect.response.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/lib/utils/random-head.util.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/lib/utils/random.utils.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/routes/api/shop/category.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/routes/api/shop/seller/article.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/routes/api/user/logout.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/routes/boutique.svelte" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/routes/utilisateur/espace-vendeur.svelte" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/routes/utilisateur/espace-vendeur/[route].svelte" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/store.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/image/magic-wand.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/image/shopping.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/image/turn-off.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.env" beforeDir="false" afterPath="$PROJECT_DIR$/.env" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/HiroTeam_website.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/HiroTeam_website.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/app.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/lib/component/footer.component.svelte" beforeDir="false" afterPath="$PROJECT_DIR$/src/lib/component/footer.component.svelte" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app.d.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/app.d.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/hooks/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/hooks/index.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/lib/component/header.component.svelte" beforeDir="false" afterPath="$PROJECT_DIR$/src/lib/component/header.component.svelte" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/lib/component/sub-navbar.component.svelte" beforeDir="false" afterPath="$PROJECT_DIR$/src/lib/component/sub-navbar.component.svelte" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/lib/database/entities/user.entity.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/lib/database/entities/user.entity.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/lib/database/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/lib/database/index.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/lib/dto/login.dto.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/lib/dto/login.dto.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/lib/dto/register.dto.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/lib/dto/register.dto.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/routes/__layout.svelte" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/__layout.svelte" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/routes/index.svelte" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/index.svelte" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/routes/api/user/login.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/api/user/login.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/routes/utilisateur/connexion.svelte" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/utilisateur/connexion.svelte" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tsconfig.json" beforeDir="false" afterPath="$PROJECT_DIR$/tsconfig.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/routes/utilisateur/inscription.svelte" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/utilisateur/inscription.svelte" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -71,6 +85,12 @@
         <option value="footer.component.svelte" />
         <option value="connexion" />
         <option value="sub-navbar.component" />
+        <option value="boutique" />
+        <option value="index" />
+        <option value="seller-articles.component" />
+        <option value="espace-vendeur" />
+        <option value="modal.component" />
+        <option value="add-article.modal" />
         <option value="TypeScript File" />
       </list>
     </option>
@@ -90,10 +110,11 @@
     <option name="showLibraryContents" value="true" />
   </component>
   <component name="PropertiesComponent">
+    <property name="PluginDummyText.Genre" value="pirates" />
     <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
     <property name="RunOnceActivity.ShowReadmeOnStart" value="true" />
     <property name="WebServerToolWindowFactoryState" value="false" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$/src/lib/dto" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/static/image" />
     <property name="nodejs_package_manager_path" value="npm" />
     <property name="prettierjs.PrettierConfiguration.Package" value="C:\Users\123\Desktop\Site\HiroTeam_website\node_modules\prettier" />
     <property name="ts.external.directory.path" value="C:\Users\123\Desktop\Site\HiroTeam_website\node_modules\typescript\lib" />
@@ -101,21 +122,21 @@
   </component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
-      <recent name="$PROJECT_DIR$/static/image/background" />
+      <recent name="C:\Users\123\Desktop\Site\HiroTeam_website\src\cdn\article-image" />
       <recent name="C:\Users\123\Desktop\Site\HiroTeam_website\static\image" />
-      <recent name="C:\Users\123\Desktop\Site\HiroTeam_website\static" />
-      <recent name="C:\Users\123\Desktop\Site\HiroTeam_website\src" />
-      <recent name="C:\Users\123\Desktop\Site\HiroTeam_website\static\logo" />
+      <recent name="C:\Users\123\Desktop\Site\HiroTeam_website\cnd\article-image" />
+      <recent name="C:\Users\123\Desktop\Site\HiroTeam_website\cnd" />
+      <recent name="C:\Users\123\Desktop\Site\HiroTeam_website\static\article-image" />
     </key>
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\123\Desktop\Site\HiroTeam_website\static\image" />
       <recent name="C:\Users\123\Desktop\Site\HiroTeam_website\src\lib\dto" />
       <recent name="C:\Users\123\Desktop\Site\HiroTeam_website\static\image\background" />
       <recent name="C:\Users\123\Desktop\Site\HiroTeam_website\src\routes\utilisateur" />
       <recent name="C:\Users\123\Desktop\Site\HiroTeam_website\static\logo" />
-      <recent name="C:\Users\123\Desktop\Site\HiroTeam_website\static" />
     </key>
   </component>
-  <component name="RunManager" selected="npm.dev (1)">
+  <component name="RunManager" selected="npm.build">
     <configuration name="build" type="js.build_tools.npm" temporary="true" nameIsGenerated="true">
       <package-json value="$PROJECT_DIR$/package.json" />
       <command value="run" />
@@ -146,10 +167,32 @@
       <envs />
       <method v="2" />
     </configuration>
+    <configuration name="start" type="js.build_tools.npm" temporary="true" nameIsGenerated="true">
+      <package-json value="$PROJECT_DIR$/../Romain_site/frontend/package.json" />
+      <command value="run" />
+      <scripts>
+        <script value="start" />
+      </scripts>
+      <node-interpreter value="project" />
+      <envs />
+      <method v="2" />
+    </configuration>
+    <configuration name="start:dev" type="js.build_tools.npm" temporary="true" nameIsGenerated="true">
+      <package-json value="$PROJECT_DIR$/../Romain_site/backend/package.json" />
+      <command value="run" />
+      <scripts>
+        <script value="start:dev" />
+      </scripts>
+      <node-interpreter value="project" />
+      <envs />
+      <method v="2" />
+    </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="npm.dev (1)" />
         <item itemvalue="npm.build" />
+        <item itemvalue="npm.dev (1)" />
+        <item itemvalue="npm.start:dev" />
+        <item itemvalue="npm.start" />
         <item itemvalue="npm.dev" />
       </list>
     </recent_temporary>
@@ -171,7 +214,18 @@
       <workItem from="1291935615171" duration="603000" />
       <workItem from="1291935614500" duration="13950000" />
       <workItem from="1291935609281" duration="1635000" />
-      <workItem from="1291935609625" duration="333000" />
+      <workItem from="1291935609625" duration="1410000" />
+      <workItem from="1291935610562" duration="13757000" />
+      <workItem from="1291935616250" duration="2862000" />
+      <workItem from="1291935611125" duration="15158000" />
+      <workItem from="1291935608703" duration="68000" />
+      <workItem from="1291935610765" duration="14907000" />
+      <workItem from="1291935609969" duration="5781000" />
+      <workItem from="1291935610203" duration="3929000" />
+      <workItem from="1291935612906" duration="825000" />
+      <workItem from="1291935611359" duration="6406000" />
+      <workItem from="1291935610782" duration="251000" />
+      <workItem from="1291935613172" duration="13580000" />
     </task>
     <task id="LOCAL-00001" summary="css change">
       <created>1643902162278</created>
@@ -180,7 +234,14 @@
       <option name="project" value="LOCAL" />
       <updated>1643902162278</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="Login/register">
+      <created>1291935968750</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1291935968750</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -222,9 +283,18 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="css change" />
-    <option name="LAST_COMMIT_MESSAGE" value="css change" />
+    <MESSAGE value="Login/register" />
+    <option name="LAST_COMMIT_MESSAGE" value="Login/register" />
   </component>
   <component name="WindowStateProjectService">
+    <state x="511" y="455" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1291935712703">
+      <screen x="0" y="0" width="2560" height="1400" />
+    </state>
+    <state x="511" y="455" key="#com.intellij.execution.impl.EditConfigurationsDialog/0.0.2560.1400/-2560.219.2560.1400@0.0.2560.1400" timestamp="1291935712703" />
+    <state x="796" y="590" key="#com.intellij.fileTypes.FileTypeChooser" timestamp="1291936185922">
+      <screen x="0" y="0" width="2560" height="1400" />
+    </state>
+    <state x="796" y="590" key="#com.intellij.fileTypes.FileTypeChooser/0.0.2560.1400/-2560.219.2560.1400@0.0.2560.1400" timestamp="1291936185922" />
     <state x="772" y="516" key="#com.intellij.ide.util.MemberChooser" timestamp="1291937557578">
       <screen x="0" y="0" width="2560" height="1400" />
     </state>
@@ -233,34 +303,58 @@
       <screen x="0" y="0" width="2560" height="1400" />
     </state>
     <state x="100" y="278" width="2021" height="1008" key="DiffContextDialog/0.0.2560.1400/-2560.219.2560.1400@0.0.2560.1400" timestamp="1291936361766" />
-    <state width="605" height="1319" key="GridCell.Tab.0.bottom" timestamp="1291937252922">
+    <state x="837" y="555" key="FileChooserDialogImpl" timestamp="1291936059390">
       <screen x="0" y="0" width="2560" height="1400" />
     </state>
-    <state width="605" height="1319" key="GridCell.Tab.0.bottom/0.0.2560.1400/-2560.219.2560.1400@0.0.2560.1400" timestamp="1291937252922" />
-    <state width="605" height="1319" key="GridCell.Tab.0.center" timestamp="1291937252922">
+    <state x="837" y="555" key="FileChooserDialogImpl/0.0.2560.1400/-2560.219.2560.1400@0.0.2560.1400" timestamp="1291936059390" />
+    <state width="605" height="1319" key="GridCell.Tab.0.bottom" timestamp="1291949103203">
       <screen x="0" y="0" width="2560" height="1400" />
     </state>
-    <state width="605" height="1319" key="GridCell.Tab.0.center/0.0.2560.1400/-2560.219.2560.1400@0.0.2560.1400" timestamp="1291937252922" />
-    <state width="605" height="1319" key="GridCell.Tab.0.left" timestamp="1291937252922">
+    <state width="605" height="1319" key="GridCell.Tab.0.bottom/0.0.2560.1400/-2560.219.2560.1400@0.0.2560.1400" timestamp="1291949103203" />
+    <state width="605" height="1319" key="GridCell.Tab.0.center" timestamp="1291949103203">
       <screen x="0" y="0" width="2560" height="1400" />
     </state>
-    <state width="605" height="1319" key="GridCell.Tab.0.left/0.0.2560.1400/-2560.219.2560.1400@0.0.2560.1400" timestamp="1291937252922" />
-    <state width="605" height="1319" key="GridCell.Tab.0.right" timestamp="1291937252922">
+    <state width="605" height="1319" key="GridCell.Tab.0.center/0.0.2560.1400/-2560.219.2560.1400@0.0.2560.1400" timestamp="1291949103203" />
+    <state width="605" height="1319" key="GridCell.Tab.0.left" timestamp="1291949103203">
       <screen x="0" y="0" width="2560" height="1400" />
     </state>
-    <state width="605" height="1319" key="GridCell.Tab.0.right/0.0.2560.1400/-2560.219.2560.1400@0.0.2560.1400" timestamp="1291937252922" />
-    <state width="498" height="446" key="SwitcherDM" timestamp="1291940142906">
+    <state width="605" height="1319" key="GridCell.Tab.0.left/0.0.2560.1400/-2560.219.2560.1400@0.0.2560.1400" timestamp="1291949103203" />
+    <state width="605" height="1319" key="GridCell.Tab.0.right" timestamp="1291949103203">
       <screen x="0" y="0" width="2560" height="1400" />
     </state>
-    <state width="498" height="446" key="SwitcherDM/0.0.2560.1400/-2560.219.2560.1400@0.0.2560.1400" timestamp="1291940142906" />
+    <state width="605" height="1319" key="GridCell.Tab.0.right/0.0.2560.1400/-2560.219.2560.1400@0.0.2560.1400" timestamp="1291949103203" />
+    <state width="498" height="446" key="SwitcherDM" timestamp="1291941571969">
+      <screen x="0" y="0" width="2560" height="1400" />
+    </state>
+    <state width="498" height="446" key="SwitcherDM/0.0.2560.1400/-2560.219.2560.1400@0.0.2560.1400" timestamp="1291941571969" />
+    <state x="649" y="529" key="Vcs.Push.Dialog.v2" timestamp="1291935977656">
+      <screen x="0" y="0" width="2560" height="1400" />
+    </state>
+    <state x="649" y="529" key="Vcs.Push.Dialog.v2/0.0.2560.1400/-2560.219.2560.1400@0.0.2560.1400" timestamp="1291935977656" />
     <state x="100" y="278" width="2021" height="1008" key="com.intellij.history.integration.ui.views.FileHistoryDialog" timestamp="1291936361766">
       <screen x="0" y="0" width="2560" height="1400" />
     </state>
     <state x="100" y="278" width="2021" height="1008" key="com.intellij.history.integration.ui.views.FileHistoryDialog/0.0.2560.1400/-2560.219.2560.1400@0.0.2560.1400" timestamp="1291936361766" />
-    <state x="646" y="467" width="672" height="678" key="search.everywhere.popup" timestamp="1291940722375">
+    <state x="-1435" y="219" width="1451" height="863" key="dock-window-1" timestamp="1291935737141">
+      <screen x="-2560" y="219" width="2560" height="1400" />
+    </state>
+    <state x="-1435" y="219" width="1451" height="863" key="dock-window-1/0.0.2560.1400/-2560.219.2560.1400@0.0.2560.1400" timestamp="1291935737141" />
+    <state x="682" y="517" width="585" height="566" key="find.popup" timestamp="1291940320500">
       <screen x="0" y="0" width="2560" height="1400" />
     </state>
-    <state x="646" y="467" width="672" height="678" key="search.everywhere.popup/0.0.2560.1400/-2560.219.2560.1400@0.0.2560.1400" timestamp="1291940722375" />
+    <state x="682" y="517" width="585" height="566" key="find.popup/0.0.2560.1400/-2560.219.2560.1400@0.0.2560.1400" timestamp="1291940320500" />
+    <state x="698" y="530" width="700" height="530" key="recent.locations.popup" timestamp="1291941925890">
+      <screen x="0" y="0" width="2560" height="1400" />
+    </state>
+    <state x="698" y="530" width="700" height="530" key="recent.locations.popup/0.0.2560.1400/-2560.219.2560.1400@0.0.2560.1400" timestamp="1291941925890" />
+    <state x="713" y="383" key="run.anything.popup" timestamp="1291938429594">
+      <screen x="0" y="0" width="2560" height="1400" />
+    </state>
+    <state x="713" y="383" key="run.anything.popup/0.0.2560.1400/-2560.219.2560.1400@0.0.2560.1400" timestamp="1291938429594" />
+    <state x="646" y="467" width="672" height="678" key="search.everywhere.popup" timestamp="1291940809922">
+      <screen x="0" y="0" width="2560" height="1400" />
+    </state>
+    <state x="646" y="467" width="672" height="678" key="search.everywhere.popup/0.0.2560.1400/-2560.219.2560.1400@0.0.2560.1400" timestamp="1291940809922" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -284,6 +378,11 @@
           <url>file://$PROJECT_DIR$/src/routes/index.svelte</url>
           <line>245</line>
           <option name="timeStamp" value="5" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="javascript">
+          <url>file://$PROJECT_DIR$/src/routes/__layout.svelte</url>
+          <line>66</line>
+          <option name="timeStamp" value="6" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

@@ -1,6 +1,8 @@
 import {createConnection, getConnection} from "typeorm";
 import {UserEntity} from "$lib/database/entities/user.entity";
 import "reflect-metadata";
+import {CategoryEntity} from "$lib/database/entities/category.entity";
+import {ArticleEntity} from "$lib/database/entities/article.entity";
 
 
 let startConnection;
@@ -18,7 +20,7 @@ export const initDatabase = async () => {
             username: 'TFE_site',
             password: '3nGaDPeRYmipbmLD',
             database: 'TFE_site',
-            entities: [UserEntity],
+            entities: [UserEntity, CategoryEntity, ArticleEntity],
             synchronize: true
         });
         console.log('Connection to database successfully');

@@ -72,4 +72,16 @@
   :global(.text-light){
     color: #f8f9fa;
   }
+  :global(.title-font){
+    font-family: "SuperMercadoOne";
+  }
+  :global(.normal-font){
+    font-family: "SourceSansPro";
+  }
+  :global(.button-shadow:hover){
+    box-shadow: 2px 2px 5px 0px rgba(0, 0, 0, 0.2);
+  }
+  :global(.show){
+    display: block !important;
+  }
 </style>

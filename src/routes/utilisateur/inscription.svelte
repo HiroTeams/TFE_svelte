@@ -1,8 +1,20 @@
+<script lang="ts" context="module">
+    import {RedirectResponse} from "../../lib/response/redirect.response";
+    import type {Load} from "@sveltejs/kit";
+    export const load: Load = ({session}) => {
+        if(session){
+            return new RedirectResponse(302, 'Found', '/');
+        }
+        return {
+            props: {}
+        }
+    }
+</script>
 <script lang="ts">
     import SubNav from '$lib/component/sub-navbar.component.svelte';
-    import { goto } from '$app/navigation';
     import {isValidForm} from "../../lib/utils/dto-validation.util";
     import {RegisterDto} from "../../lib/dto/register.dto";
+    import { goto } from '$app/navigation';
 
     export let errorsMessages: Array<string> = [];
 
@@ -37,7 +49,7 @@
         }
     }
 </script>
-<SubNav/>
+<SubNav title="Inscription"/>
 <div class="container">
     <div class="form">
         <div class="form-header text-white">
@@ -157,8 +169,9 @@
 
           input {
             height: 30px;
-            border-radius: 0;
+            border-radius: 5px;
             border: solid 1px maroon;
+            padding: 5px 10px;
           }
 
           input:focus {

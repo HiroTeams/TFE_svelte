@@ -1,7 +1,11 @@
 <script lang="ts" context="module">
     import type {Load} from '@sveltejs/kit';
+    import {RedirectResponse} from "../../lib/response/redirect.response";
 
-    export const load: Load = async ({url}) => {
+    export const load: Load = ({url, session}) => {
+        if(session){
+            return new RedirectResponse(302, 'Found', '/');
+        }
         const query = url.searchParams;
         return {
             props: {
@@ -14,12 +18,15 @@
 </script>
 <script lang="ts">
     import SubNav from '$lib/component/sub-navbar.component.svelte';
-    import {isValidForm} from "../../lib/utils/dto-validation.util";
-    import {LoginDto} from "../../lib/dto/login.dto";
-
+    import {isValidForm} from "$lib/utils/dto-validation.util";
+    import {LoginDto} from "$lib/dto/login.dto";
+    import {login} from "$lib/front-service/auth.front-service";
+    import {getStores} from "$app/stores";
     export let justRegister: boolean;
     export let username: string;
     export let errorsMessages = [];
+
+    const {session} = getStores();
 
     export const onLogin = async (e) => {
         errorsMessages = [];
@@ -51,13 +58,15 @@
         });
         const res = await submit.json();
         if(res.status === 200){
-
+            const body = res.body;
+            login(body, session);
         } else {
             errorsMessages = res.message;
         }
+
     }
 </script>
-<SubNav/>
+<SubNav title="Connexion"/>
 <div class="container">
     <div class="form">
         <div class="form-header text-white">
@@ -76,7 +85,7 @@
                     <input type="password" name="password" id="password" placeholder="Entrer le mot de passer">
                 </ul>
                 <ul class="form-control-checkbox">
-                    <input type="checkbox" name="permanent" id="permanent" placeholder="Entrer le mot de passer">
+                    <input type="checkbox" name="permanent" id="permanent">
                     <label for="permanent">Rester connecter</label>
                 </ul>
                 <p class="font-14">
@@ -166,8 +175,9 @@
 
           input {
             height: 30px;
-            border-radius: 0;
+            border-radius: 5px;
             border: solid 1px maroon;
+            padding: 5px 10px;
           }
 
           input:focus {

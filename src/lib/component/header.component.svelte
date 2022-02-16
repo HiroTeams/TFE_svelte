@@ -1,24 +1,81 @@
-<script lang="ts" context="module">
-    export const load = () => {
-
-    }
-</script>
 <script lang="ts">
     import NavLink from './nav-link.component.svelte';
+    import {logout} from "$lib/front-service/auth.front-service";
+    import {SimpleUserModel} from "../model/user/simple-user.model";
+    import {clickOutside} from "../event/clickOutside";
+    import {UserRoleEnum} from "../enum/user-role.enum";
+    import {getStores} from "$app/stores";
+    import {getRandomMinecraftPseudo} from "../utils/random-head.util";
+
+    const { session } = getStores();
+
+    export let user: SimpleUserModel|undefined = $session;
+
+    session.subscribe((newSession) => {
+        newSession && (newSession.randomHead = getRandomMinecraftPseudo());
+        user = newSession
+    });
+
+    export const onLogout = async () => {
+        await fetch('/api/user/logout', {method: 'POST', credentials: 'same-origin'});
+        logout(session);
+    }
+    export const onOpenProfileDropdown = () => {
+        document.getElementById("profilDropdown").classList.toggle("show");
+    }
+    export const onCloseProfileDropdown = () => {
+        const profilDropdownClass = document.getElementById('profilDropdown').classList;
+        if (profilDropdownClass.contains('show')) {
+            profilDropdownClass.remove('show');
+        }
+    }
 </script>
-<div class="header">
+<div class="header" id="head">
     <div class="left-side">
         <a href="/">
             <img src="/logo/HiroTeamTextLogo.png" alt="HiroTeam text logo">
         </a>
     </div>
     <div class="right-side">
-        <a href="/utilisateur/inscription" class="button">
-            Inscription
-        </a>
-        <a href="/utilisateur/connexion" class="button connection">
-            Connexion
-        </a>
+        {#if user}
+            <div class="button logout" on:click={onLogout}>
+                <img src="/image/turn-off.png" alt="déconnexion" width="55px">Off
+            </div>
+            <div class="button profil-button">
+                <img src="/image/magic-wand.png" alt="baguette-magique" width="45px">
+                <p>Hey <span style="text-decoration: underline">{user.username}</span></p>
+            </div>
+            <button class="button connection" on:click={onOpenProfileDropdown} use:clickOutside
+                    on:click_outside={onCloseProfileDropdown}>
+                <img src="https://minotar.net/avatar/{user.randomHead}/45.png" alt="profilHead" class="profilHead">
+                <p>Profil</p>
+                <div id="profilDropdown" class="profil-dropdown">
+                    <div class="profil-dropdown-in">
+                        <a href="/" class="text-black">Mon profil</a>
+                        <a href="/" class="text-black">Mon panier</a>
+                        <a href="/" class="text-black">Mes achats</a>
+
+
+                        {#if user.role !== UserRoleEnum.CLIENT}
+                            <a href="/utilisateur/espace-vendeur" class="text-black">Espace vendeur</a>
+                        {/if}
+                        <hr>
+                        <a on:click={onLogout} href="#profilDropdown" class="text-black logout">
+                            <img src="/image/turn-off.png" alt="déconnexion" width="45px">
+                            <p>Deconnexion</p>
+                        </a>
+                    </div>
+
+                </div>
+            </button>
+        {:else}
+            <a href="/utilisateur/inscription" class="button">
+                Inscription
+            </a>
+            <a href="/utilisateur/connexion" class="button connection">
+                Connexion
+            </a>
+        {/if}
     </div>
 </div>
 <div class="nav-bar">
@@ -48,6 +105,7 @@
 
     </div>
 </div>
+
 <style lang="scss">
   .header {
     background-color: #B31C23;
@@ -92,11 +150,92 @@
       }
 
       .button:hover {
-        box-shadow: 0px 0px 6px 0px rgba(0, 0, 0, 0.62)
+        box-shadow: 0px 0px 6px 0px rgba(0, 0, 0, 0.62);
       }
+
+      .profil-button {
+        cursor: default;
+        box-shadow: unset !important;
+      }
+      .connection{
+        padding-right: 55px;
+        padding-left: 55px;
+      }
+      .profilHead {
+        margin-right: 15px;
+        border: solid 7px white;
+        background-color: #5c0009;
+        outline: black 1px solid;
+      }
+
+      .profil-dropdown {
+        background-color: white;
+        display: none;
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 120%;
+        margin: 75px 0 0 0;
+        z-index: 10;
+        border: black solid 1px;
+        box-shadow: 5px 5px 15px 5px rgba(0, 0, 0, 0.4);
+        .profil-dropdown-in {
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          hr {
+            border-bottom: solid 1px black;
+            width: 100%;
+            margin: 0;
+          }
+
+          .text-black {
+            padding: 5px;
+            text-decoration: none;
+          }
+
+          .text-black:hover {
+            text-decoration: underline;
+          }
+
+          .logout {
+            background-color: #B31C23;
+            color: white;
+            padding-bottom: 0;
+            height: 100%;
+            img {
+              margin-top: -2px;
+            }
+
+            p {
+              margin-top: -5px;
+              padding: 0;
+              margin-bottom: 3px;
+            }
+          }
+        }
+      }
+
 
       .connection {
         border-left: none;
+        position: relative;
+      }
+
+      .logout {
+        align-items: end;
+        background-color: unset;
+        border: unset;
+        box-shadow: unset !important;
+        padding-bottom: 5px;
+
+        img {
+          margin-bottom: -14px;
+        }
+      }
+
+      .logout:hover {
+        text-decoration: underline;
       }
     }
   }
@@ -131,7 +270,8 @@
 
     .right-side {
       margin-right: 30px;
-      form{
+
+      form {
         width: 100%;
         height: 100%;
         display: flex;
@@ -139,6 +279,7 @@
         border-left: solid 1px black;
         padding-left: 15px;
       }
+
       input {
         padding: 0;
         border: unset;
@@ -148,7 +289,8 @@
         width: 100%;
         transition: 1s;
       }
-      input:focus{
+
+      input:focus {
         padding-right: 300px;
         outline: none !important;
       }
@@ -161,6 +303,7 @@
         border: unset;
         border-right: solid 1px black;;
         border-left: black solid 2px;
+
         img {
           margin-left: 5px;
         }

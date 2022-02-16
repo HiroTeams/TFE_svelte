@@ -1,11 +1,7 @@
 import {IsEmail, IsNotEmpty, MinLength} from "class-validator";
+import {BaseDtoAbstact} from "$lib/dto/base-dto.abstact";
 
-export class RegisterDto{
-    constructor(object: object) {
-        for (const [key, value] of Object.entries(object)) {
-            this[key] = value;
-        }
-    }
+export class RegisterDto extends BaseDtoAbstact{
     @IsNotEmpty()
     @IsEmail()
     email: string;

@@ -1,9 +1,13 @@
 <script lang="ts">
     import {page} from '$app/stores'
+    export let title;
+    let currentUrl = $page.url.pathname.substring(1).split('/');
+    export let navigation = currentUrl.length === 1 ? '' : currentUrl.join('    /    ');
 
-    export let title = 'Connexion';
-    let currentUrl = $page.url.pathname.substring(1).split('/').join('    /    ');
-    export let navigation = currentUrl;
+    export const resetNavigation = () => {
+        let currentUrl = $page.url.pathname.substring(1).split('/');
+        navigation = currentUrl.length === 1 ? '' : currentUrl.join('    /    ');
+    }
 
 </script>
 <div class="container">
@@ -18,6 +22,9 @@
 <style lang="scss">
   .text-white {
     color: white;
+  }
+  .text-white::first-letter{
+    text-transform: capitalize;
   }
 
   .container {
