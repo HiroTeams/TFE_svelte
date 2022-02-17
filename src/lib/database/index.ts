@@ -1,10 +1,7 @@
-import {createConnection, getConnection} from "typeorm";
-import {UserEntity} from "$lib/database/entities/user.entity";
-import "reflect-metadata";
-import {CategoryEntity} from "$lib/database/entities/category.entity";
-import {ArticleEntity} from "$lib/database/entities/article.entity";
-
-
+import Prisma, * as PrismaScope from "@prisma/client";
+const PrismaClient = Prisma?.PrismaClient || PrismaScope?.PrismaClient;
+export const prisma = new PrismaClient();
+/*
 let startConnection;
 try {
     startConnection = getConnection();
@@ -27,3 +24,4 @@ export const initDatabase = async () => {
     }
 }
 
+*/

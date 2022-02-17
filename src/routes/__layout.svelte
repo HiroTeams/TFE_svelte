@@ -47,6 +47,7 @@
       transform: translate(1px, -2px);
     }
   }
+
   @keyframes -global-translateDown {
     0% {
       transform: translateY(-75px);
@@ -59,9 +60,11 @@
   :global(.bold) {
     font-weight: bold;
   }
+
   :global(.border-red) {
     border: red solid 1px !important;
   }
+
   :global(.text-white) {
     color: white;
   }
@@ -69,19 +72,24 @@
   :global(.text-black) {
     color: black;
   }
-  :global(.text-light){
+
+  :global(.text-light) {
     color: #f8f9fa;
   }
-  :global(.title-font){
+
+  :global(.title-font) {
     font-family: "SuperMercadoOne";
   }
-  :global(.normal-font){
+
+  :global(.normal-font) {
     font-family: "SourceSansPro";
   }
-  :global(.button-shadow:hover){
+
+  :global(.button-shadow:hover) {
     box-shadow: 2px 2px 5px 0px rgba(0, 0, 0, 0.2);
   }
-  :global(.show){
+
+  :global(.show) {
     display: block !important;
   }
 </style>

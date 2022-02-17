@@ -1,5 +1,5 @@
 export interface SimpleUserModel{
-    id: string;
+    id: number;
     email: string;
     username: string;
     role: string;

@@ -1,8 +1,6 @@
 <script lang="ts">
     import {onMount} from "svelte";
-    import {ArticleEntity} from "../../database/entities/article.entity";
-
-    export let articles: Array<ArticleEntity> = [];
+    export let articles = [];
     onMount(async () => {
         const res = await fetch('/api/shop/seller/article', {credentials: "same-origin"})
         const json = await res.json();

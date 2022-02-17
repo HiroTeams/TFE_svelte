@@ -1,8 +1,9 @@
 <script lang="ts" context="module">
     import {RedirectResponse} from "../../lib/response/redirect.response";
     import type {Load} from "@sveltejs/kit";
+
     export const load: Load = ({session}) => {
-        if(session){
+        if (session) {
             return new RedirectResponse(302, 'Found', '/');
         }
         return {
@@ -14,7 +15,7 @@
     import SubNav from '$lib/component/sub-navbar.component.svelte';
     import {isValidForm} from "../../lib/utils/dto-validation.util";
     import {RegisterDto} from "../../lib/dto/register.dto";
-    import { goto } from '$app/navigation';
+    import {goto} from '$app/navigation';
 
     export let errorsMessages: Array<string> = [];
 
@@ -42,8 +43,8 @@
             body: JSON.stringify(data)
         });
         const res = await submit.json();
-        if(res.status === 201){
-            goto('/utilisateur/connexion?register=true&username='+ data['username']);
+        if (res.status === 201) {
+            goto('/utilisateur/connexion?register=true&username=' + data['username']);
         } else {
             errorsMessages = res.message;
         }
@@ -114,7 +115,6 @@
   .text-light {
     color: #f8f9fa;
   }
-
 
 
   .container {
@@ -207,6 +207,7 @@
     margin-top: -5px;
     z-index: 0;
     animation: translateDown 0.5s;
+
     p {
       padding-right: 25px;
       padding-left: 25px;

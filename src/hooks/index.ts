@@ -1,4 +1,3 @@
-import {initDatabase} from "$lib/database";
 import type {GetSession, Handle} from '@sveltejs/kit';
 import {parse} from "cookie";
 import * as jwt from "jsonwebtoken";
@@ -6,7 +5,6 @@ import * as dotenv from 'dotenv';
 // @ts-ignore
 import {SimpleUserModel} from "$lib/model/user/simple-user.model";
 dotenv.config();
-initDatabase();
 
 export const handle: Handle = async ({ event, resolve }) => {
     const cookies = parse(event.request.headers.get('cookie') || '');

@@ -1,22 +1,21 @@
 import type {RequestHandler} from "@sveltejs/kit";
 import {ErrorResponse} from "$lib/response/error.response";
-import {getConnection} from "typeorm";
-import {ArticleEntity} from "$lib/database/entities/article.entity";
 import {SuccessResponse} from "$lib/response/success.response";
 import {AddArticleDto} from "$lib/dto/add-article.dto";
 import {isValidDto} from "$lib/utils/dto-validation.util";
 import * as fs from 'fs';
 import {editFileName} from "$lib/utils/random.utils";
+import {prisma} from "$lib/database";
 
 // @ts-ignore
-export const get: RequestHandler = async ({locals}: {local: App.Locals}) => {
+export const get: RequestHandler = async ({locals}: { local: App.Locals }) => {
     if (Object.keys(locals).length === 0) return new ErrorResponse(401, 'Unauthorized');
-    const connection = getConnection();
-    const articleRepository = connection.getRepository(ArticleEntity);
-    const articles = await articleRepository.createQueryBuilder('article')
-        .where('article.userId = :userId', {userId: locals.id})
-        .leftJoinAndSelect('article.category', 'category')
-        .getMany();
+    const articles = await prisma.article.findMany({
+        where: {userId: locals.id},
+        include: {
+            category: true
+        }
+    })
     return new SuccessResponse(200, 'OK', articles);
 };
 
@@ -26,26 +25,28 @@ export const post: RequestHandler = async ({request, locals}) => {
     const body = await request.json();
     const addArticleDto = new AddArticleDto(body);
     const isValid = await isValidDto(addArticleDto);
-    if(isValid !== true) return isValidDto;
-    const connection = getConnection();
-    const articleRepository = connection.getRepository(ArticleEntity);
-    // @ts-ignore
-    const newArticle = articleRepository.create({
-        ...addArticleDto,
-        user: locals.id,
-        category: addArticleDto.categoryId,
-    });
-    if(addArticleDto.image){
+    if (isValid !== true) return isValidDto;
+    if (addArticleDto.image) {
         if (!addArticleDto.imageName.match(/\.(jpg|jpeg|png|gif)$/)) {
             return new ErrorResponse(400, 'Bad request', "Format de l'image invalide");
         }
-        newArticle.image = editFileName(addArticleDto.imageName)
+        const image = editFileName(addArticleDto.imageName);
         //saveFile
-        fs.writeFile('src/cdn/article-image/' + newArticle.image, addArticleDto.image, {encoding: "base64"}, _=> {});
+        fs.writeFile('src/cdn/article-image/' + image, addArticleDto.image, {encoding: "base64"}, _ => {});
+        addArticleDto.image = image;
+        delete addArticleDto.imageName;
     }
-    newArticle.file = editFileName(addArticleDto.fileName);
-    fs.writeFile(`src/cdn/file/` + newArticle.file, addArticleDto.file,{encoding: "base64"}, _=> {});
+    const file = editFileName(addArticleDto.fileName);
+    fs.writeFile(`src/cdn/file/` + file, addArticleDto.file, {encoding: "base64"}, _ => {});
+    addArticleDto.file = file;
+    delete addArticleDto.fileName;
+    addArticleDto.price = Math.floor(addArticleDto.price);
+    await prisma.article.create({
+        data: {
+            userId: locals.id,
+            ...addArticleDto
 
-    articleRepository.save(newArticle);
-    return new SuccessResponse(201,'Created');
+        }
+    });
+    return new SuccessResponse(201, 'Created');
 }

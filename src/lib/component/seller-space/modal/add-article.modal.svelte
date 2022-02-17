@@ -2,7 +2,6 @@
     import Modal from '$lib/component/utils/modal.component.svelte';
     import {isShowModal} from "../../../../store";
     import {categoriesWritable} from "../../../front-service/shop.front-service";
-    import {CategoryEntity} from "../../../database/entities/category.entity";
     import {isValidForm} from "../../../utils/dto-validation.util";
     import {AddArticleDto} from "../../../dto/add-article.dto";
     import {encode} from "base64-arraybuffer";
@@ -10,10 +9,8 @@
     export const toggleModal = () => {
         isShowModal.set(!$isShowModal);
     }
-
     let errorsMessages: Array<string> = [];
-
-    let categories: CategoryEntity[] = [];
+    let categories: Category[] = [];
     let imageInput;
     let image;
     let placeholder;

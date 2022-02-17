@@ -1,8 +1,6 @@
 import type {RequestHandler} from "@sveltejs/kit";
 import {LoginDto} from "$lib/dto/login.dto";
 import {isValidDto} from "$lib/utils/dto-validation.util";
-import {getConnection} from "typeorm";
-import {UserEntity} from "$lib/database/entities/user.entity";
 import {ErrorResponse} from "$lib/response/error.response";
 import * as bcrypt from 'bcrypt';
 import * as dotenv from "dotenv";
@@ -11,7 +9,7 @@ import { serialize } from 'cookie';
 import {SuccessResponse} from "$lib/response/success.response";
 // @ts-ignore
 import {SimpleUserModel} from "$lib/model/user/simple-user.model";
-import {session} from "$app/stores";
+import {prisma} from "$lib/database";
 dotenv.config();
 
 // @ts-ignore
@@ -20,12 +18,15 @@ export const post: RequestHandler = async ({request, url}) => {
     const loginDto = new LoginDto(body);
     const isValid = await isValidDto(loginDto);
     if (isValid !== true) return isValid;
-    const connection = getConnection();
-    const userRepository = connection.getRepository(UserEntity);
 
-    const targetUser = await userRepository.createQueryBuilder('user')
-        .where('user.email = :email OR user.username = :email', {email: loginDto.email})
-        .getOne();
+    const targetUser = await prisma.user.findFirst({
+        where: {
+            OR: [
+                {email: loginDto.email},
+                {username: loginDto.email},
+            ]
+        }
+    });
     if(!targetUser)
         return new ErrorResponse(401, 'Unauthorized', "Email ou mot de passe incorrect");
 
@@ -64,5 +65,4 @@ export const post: RequestHandler = async ({request, url}) => {
             })
         ]
     });
-
 }

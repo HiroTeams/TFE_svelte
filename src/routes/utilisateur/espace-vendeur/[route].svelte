@@ -4,16 +4,16 @@
     import {UserRoleEnum} from "$lib/enum/user-role.enum";
 
     export const load: Load = ({session, params}) => {
-        if(!session){
+        if (!session) {
             return new RedirectResponse(302, 'Found', '/');
         }
         // @ts-ignore
-        if(session.role === UserRoleEnum.CLIENT){
+        if (session.role === UserRoleEnum.CLIENT) {
             return new RedirectResponse(302, 'Found', '/');
         }
         const routes = ['mes-articles', 'historique-achats'];
         const route = params.route;
-        if(!routes.includes(route)) return new RedirectResponse(302, 'Found', './'+routes[0]);
+        if (!routes.includes(route)) return new RedirectResponse(302, 'Found', './' + routes[0]);
         return {
             props: {
                 route: params.route
@@ -50,7 +50,8 @@
             </div>
             <div class="right-side text-white">
                 <div class="button" on:click={toggleModal}>
-                    <span class="add-icon">+</span><p class="normal-font">Ajouter un article</p>
+                    <span class="add-icon">+</span>
+                    <p class="normal-font">Ajouter un article</p>
                 </div>
             </div>
         </div>
@@ -73,77 +74,91 @@
     </div>
 </div>
 <style lang="scss">
-    .container{
-      height: 80vh;
-      background-color: #5c0009;
+  .container {
+    height: 80vh;
+    background-color: #5c0009;
+    display: flex;
+    justify-content: center;
+  }
+
+  .container-in {
+    width: 80%;
+    margin: 0;
+
+    .container-header {
+      width: 100%;
       display: flex;
-      justify-content: center;
-    }
-    .container-in{
-      width: 80%;
-      margin: 0;
-      .container-header{
-        width: 100%;
+      justify-content: space-between;
+      height: 75px;
+      border-bottom: white solid 2px;
+
+      .left-side {
         display: flex;
-        justify-content: space-between;
-        height: 75px;
-        border-bottom: white solid 2px;
-        .left-side{
-          display: flex;
-          align-items: end;
-        }
-        .right-side{
-          display: flex;
-          align-items: end;
-          .button{
-            display: flex;
-            align-items: center;
-            background-color: #B31C23;
-            border-radius: 5px;
-            padding-right: 15px;
-            padding-left: 15px;
-            margin-bottom: 3px;
-            cursor: pointer;
-            .add-icon{
-              font-size: 30px;
-              font-weight: bold;
-              margin-right: 5px;
-            }
-          }
-          .button:hover{
-            box-shadow: 2px 2px 5px 0px rgba(0, 0, 0, 0.2);
-          }
-        }
+        align-items: end;
       }
-      .container-body{
-        margin-top: 25px;
+
+      .right-side {
         display: flex;
-        .left-side{
-          width: 25%;
-          ul{
-            list-style-type: none;
-            margin: 0;
-            padding: 0;
-            width: 100%;
-            box-shadow: 2px 2px 5px 0px rgba(0, 0, 0, 0.2);
-            border: 1px solid black;
-            li{
-              padding-top: 10px;
-              padding-bottom: 10px;
-              text-align: center;
-              background-color: white;
-              .text-black{
-                text-decoration: unset;
-              }
-              .text-black:hover {
-                text-decoration: underline;
-              }
-            }
+        align-items: end;
+
+        .button {
+          display: flex;
+          align-items: center;
+          background-color: #B31C23;
+          border-radius: 5px;
+          padding-right: 15px;
+          padding-left: 15px;
+          margin-bottom: 3px;
+          cursor: pointer;
+
+          .add-icon {
+            font-size: 30px;
+            font-weight: bold;
+            margin-right: 5px;
           }
         }
-        .right-side{
-          width: 75%;
+
+        .button:hover {
+          box-shadow: 2px 2px 5px 0px rgba(0, 0, 0, 0.2);
         }
       }
     }
+
+    .container-body {
+      margin-top: 25px;
+      display: flex;
+
+      .left-side {
+        width: 25%;
+
+        ul {
+          list-style-type: none;
+          margin: 0;
+          padding: 0;
+          width: 100%;
+          box-shadow: 2px 2px 5px 0px rgba(0, 0, 0, 0.2);
+          border: 1px solid black;
+
+          li {
+            padding-top: 10px;
+            padding-bottom: 10px;
+            text-align: center;
+            background-color: white;
+
+            .text-black {
+              text-decoration: unset;
+            }
+
+            .text-black:hover {
+              text-decoration: underline;
+            }
+          }
+        }
+      }
+
+      .right-side {
+        width: 75%;
+      }
+    }
+  }
 </style>

@@ -1,10 +1,7 @@
-import {getConnection} from "typeorm";
-import {CategoryEntity} from "$lib/database/entities/category.entity";
 import {SuccessResponse} from "$lib/response/success.response";
+import {prisma} from "$lib/database";
 
 export const get = async () => {
-    const connection = getConnection();
-    const categoryRepository = connection.getRepository(CategoryEntity);
-    const categories = await categoryRepository.find({loadEagerRelations: false});
+    const categories = await prisma.category.findMany();
     return new SuccessResponse(200, 'OK', categories);
 }
