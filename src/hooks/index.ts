@@ -1,6 +1,6 @@
 import type {GetSession, Handle} from '@sveltejs/kit';
 import {parse} from "cookie";
-import * as jwt from "jsonwebtoken";
+import jwt from "jsonwebtoken";
 import * as dotenv from 'dotenv';
 // @ts-ignore
 import {SimpleUserModel} from "$lib/model/user/simple-user.model";

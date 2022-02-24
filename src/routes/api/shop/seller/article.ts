@@ -32,17 +32,18 @@ export const post: RequestHandler = async ({request, locals}) => {
         }
         const image = editFileName(addArticleDto.imageName);
         //saveFile
-        fs.writeFile('src/cdn/article-image/' + image, addArticleDto.image, {encoding: "base64"}, _ => {});
+        fs.writeFile('cdn/article-image/' + image, addArticleDto.image, {encoding: "base64"}, _ => {});
         addArticleDto.image = image;
         delete addArticleDto.imageName;
     }
     const file = editFileName(addArticleDto.fileName);
-    fs.writeFile(`src/cdn/file/` + file, addArticleDto.file, {encoding: "base64"}, _ => {});
+    fs.writeFile(`cdn/file/` + file, addArticleDto.file, {encoding: "base64"}, _ => {});
     addArticleDto.file = file;
     delete addArticleDto.fileName;
     addArticleDto.price = Math.floor(addArticleDto.price);
     await prisma.article.create({
         data: {
+            // @ts-ignore
             userId: locals.id,
             ...addArticleDto
 

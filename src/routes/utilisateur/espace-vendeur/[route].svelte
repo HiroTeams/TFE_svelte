@@ -75,7 +75,7 @@
 </div>
 <style lang="scss">
   .container {
-    height: 80vh;
+    min-height: 80vh;
     background-color: #5c0009;
     display: flex;
     justify-content: center;
@@ -126,6 +126,7 @@
 
     .container-body {
       margin-top: 25px;
+      margin-bottom: 25px;
       display: flex;
 
       .left-side {

@@ -28,8 +28,8 @@
 
     .item-box {
       background-color: white;
-      margin-left: 15px;
       border-radius: 5px;
+      margin: 15px;
     }
   }
 </style>
