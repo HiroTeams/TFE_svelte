@@ -26,9 +26,7 @@
     import SellerArticles from '$lib/component/seller-space/seller-articles.component.svelte';
     import AddArticleModal from '$lib/component/seller-space/modal/add-article.modal.svelte';
     import {isShowModal} from "../../../store";
-    import {onMount} from "svelte";
     import {emitCategories} from "../../../lib/front-service/shop.front-service";
-
 
     export let route: string;
     export let subNav;
@@ -36,9 +34,8 @@
     export const toggleModal = () => {
         isShowModal.set(!$isShowModal);
     }
-    onMount(async () => {
-        await emitCategories();
-    })
+
+    emitCategories();
 </script>
 <AddArticleModal isShow="{$isShowModal}"/>
 <SubNav title="Espace vendeur" bind:resetNavigation={subNav}/>

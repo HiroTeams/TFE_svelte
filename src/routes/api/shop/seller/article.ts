@@ -6,15 +6,22 @@ import {isValidDto} from "$lib/utils/dto-validation.util";
 import * as fs from 'fs';
 import {editFileName} from "$lib/utils/random.utils";
 import {prisma} from "$lib/database";
+import {CdnPathEnum, CdnPrivatePathEnum} from "$lib/enum/cdn-path.enum";
+import {parseNumber} from "$lib/utils/number.util";
 
 // @ts-ignore
-export const get: RequestHandler = async ({locals}: { local: App.Locals }) => {
+export const get: RequestHandler = async ({locals, url}: { local: App.Locals }) => {
     if (Object.keys(locals).length === 0) return new ErrorResponse(401, 'Unauthorized');
+    const maxItemPerPage = 12;
+    const query = url.searchParams;
+    const page = parseNumber(query.get('page')) ?? 0;
     const articles = await prisma.article.findMany({
         where: {userId: locals.id},
         include: {
             category: true
-        }
+        },
+        take: maxItemPerPage,
+        skip: page * maxItemPerPage
     })
     return new SuccessResponse(200, 'OK', articles);
 };
@@ -32,12 +39,12 @@ export const post: RequestHandler = async ({request, locals}) => {
         }
         const image = editFileName(addArticleDto.imageName);
         //saveFile
-        fs.writeFile('cdn/article-image/' + image, addArticleDto.image, {encoding: "base64"}, _ => {});
+        fs.writeFile(CdnPathEnum.article + image, addArticleDto.image, {encoding: "base64"}, _ => {});
         addArticleDto.image = image;
         delete addArticleDto.imageName;
     }
     const file = editFileName(addArticleDto.fileName);
-    fs.writeFile(`cdn/file/` + file, addArticleDto.file, {encoding: "base64"}, _ => {});
+    fs.writeFile(CdnPrivatePathEnum.file + file, addArticleDto.file, {encoding: "base64"}, _ => {});
     addArticleDto.file = file;
     delete addArticleDto.fileName;
     addArticleDto.price = Math.floor(addArticleDto.price);

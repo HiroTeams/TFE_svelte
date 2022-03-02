@@ -1,7 +1,7 @@
 <script lang="ts">
     import Modal from '$lib/component/utils/modal.component.svelte';
     import {isShowModal} from "../../../../store";
-    import {categoriesWritable} from "../../../front-service/shop.front-service";
+    import {categoriesWritable, emitUserArticles} from "../../../front-service/shop.front-service";
     import {isValidForm} from "../../../utils/dto-validation.util";
     import {AddArticleDto} from "../../../dto/add-article.dto";
     import {encode} from "base64-arraybuffer";
@@ -15,6 +15,7 @@
     let image;
     let placeholder;
     let showImage = false;
+    let noQuantity = true;
 
     let fileInput;
     let fileText = "Fichier de l'article";
@@ -63,13 +64,16 @@
             data[key] = value;
             document.getElementById(key).classList.remove('border-red');
         }
+        if (noQuantity){
+            data.quantity = -1;
+        }
         const select = document.getElementById('categoryId');
         const value = select.options[select.selectedIndex].value;
         data.categoryId = +value;
         if (data.price) {
             data.price = +data.price;
         }
-        if (data.quantity) {
+        if (data.quantity && !noQuantity) {
             data.quantity = +data.quantity;
         }
         if (data.image.name === '') {
@@ -78,6 +82,7 @@
             data.imageName = data.image.name;
             data.image = encode(await data.image.arrayBuffer());
         }
+        console.log(data)
         let errors = await isValidForm(new AddArticleDto(data));
         errors.splice(errors.indexOf('fileName'))
         if (data.file.name === '') {
@@ -99,6 +104,10 @@
             method: 'post',
             body: JSON.stringify(data)
         });
+        if (submit.status === 201) {
+            await emitUserArticles();
+            toggleModal();
+        }
     }
 </script>
 
@@ -135,9 +144,15 @@
                     <label for="price" class="form-control-item">Prix</label>
                     <input type="number" step="0.01" id="price" name="price" class="form-control-item">
                 </ul>
-                <ul class="form-control">
-                    <label for="quantity" class="form-control-item">Quantitité</label>
-                    <input type="number" id="quantity" name="quantity" class="form-control-item">
+                {#if !noQuantity}
+                    <ul class="form-control">
+                        <label for="quantity" class="form-control-item">Quantitité</label>
+                        <input type="number" id="quantity" name="quantity" class="form-control-item">
+                    </ul>
+                {/if}
+                <ul class="form-control-checkbox">
+                    <input type="checkbox" id="noQuantity" bind:checked={noQuantity}>
+                    <label for="noQuantity">Pas de quantité (infini)</label>
                 </ul>
                 <ul class="form-control">
                     <label for="categoryId" class="form-control-item">Categorie</label>
@@ -214,6 +229,15 @@
         input:focus {
           outline: none !important;
         }
+
+      }
+
+      .form-control-checkbox {
+        margin-top: -5px;
+        padding-left: 0;
+        padding-right: 0;
+        display: flex;
+        align-items: center;
       }
     }
 

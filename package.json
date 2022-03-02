@@ -33,6 +33,7 @@
   "dependencies": {
     "@prisma/client": "^3.9.2",
     "@types/cookie": "^0.4.1",
+    "@types/sharp": "^0.29.5",
     "base64-arraybuffer": "^1.0.2",
     "bcrypt": "^5.0.1",
     "class-validator": "^0.13.2",
@@ -40,6 +41,7 @@
     "dotenv": "^16.0.0",
     "jsonwebtoken": "^8.5.1",
     "mysql": "^2.18.1",
-    "sass": "^1.49.7"
+    "sass": "^1.49.7",
+    "sharp": "^0.30.1"
   }
 }

@@ -26,26 +26,29 @@
     </select>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b13219e1-ebe2-47e1-8dc4-64fe72fcd67d" name="Default Changelist" comment="Login/register">
-      <change afterPath="$PROJECT_DIR$/cdn/article-image/black_cube-1645688396027.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/cdn/article-image/black_cube-1645688399151.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/cdn/article-image/icon-1645107534238.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/cdn/file/HangGlider-1645107534239.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/cdn/file/Religion_17_02_2022-1645688396027.pages" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/cdn/file/Religion_17_02_2022-1645688399151.pages" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/routes/cdn/public/image/[type]/[image].ts" afterDir="false" />
+    <list default="true" id="b13219e1-ebe2-47e1-8dc4-64fe72fcd67d" name="Default Changelist" comment="">
+      <change afterPath="$PROJECT_DIR$/src/lib/enum/cdn-path.enum.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/lib/response/image.response.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/lib/utils/number.util.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/cdn/article-image/2392504-1645062849268.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/cdn/article-image/2392504-1645062849268.jpg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/cdn/article-image/2392504-1645063007746.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/cdn/article-image/2392504-1645063007746.jpg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/cdn/article-image/2392504-1645063178134.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/cdn/article-image/2392504-1645063178134.jpg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/cdn/article-image/danganr5-1645063143622.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/cdn/article-image/danganr5-1645063143622.jpg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/cdn/article-image/default_image.png" beforeDir="false" afterPath="$PROJECT_DIR$/cdn/article-image/default_image.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/cdn/file/4108d4c05f714ee9fea79158ef15ac50-1645063209927.png" beforeDir="false" afterPath="$PROJECT_DIR$/cdn/file/4108d4c05f714ee9fea79158ef15ac50-1645063209927.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/hooks/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/hooks/index.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cdn/article-image/2392504-1645062849268.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/cdn/image/article/2392504-1645062849268.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cdn/article-image/2392504-1645063007746.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/cdn/image/article/2392504-1645063007746.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cdn/article-image/2392504-1645063178134.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/cdn/image/article/2392504-1645063178134.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cdn/article-image/black_cube-1645688396027.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/cdn/image/article/black_cube-1645688396027.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cdn/article-image/black_cube-1645688399151.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/cdn/image/article/black_cube-1645688399151.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cdn/article-image/danganr5-1645063143622.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/cdn/image/article/danganr5-1645063143622.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cdn/article-image/default_image.png" beforeDir="false" afterPath="$PROJECT_DIR$/cdn/image/article/default_image.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cdn/article-image/icon-1645107534238.png" beforeDir="false" afterPath="$PROJECT_DIR$/cdn/image/article/icon-1645107534238.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/lib/component/seller-space/modal/add-article.modal.svelte" beforeDir="false" afterPath="$PROJECT_DIR$/src/lib/component/seller-space/modal/add-article.modal.svelte" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/lib/component/seller-space/seller-articles.component.svelte" beforeDir="false" afterPath="$PROJECT_DIR$/src/lib/component/seller-space/seller-articles.component.svelte" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/routes/api/shop/category.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/api/shop/category.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/lib/component/utils/modal.component.svelte" beforeDir="false" afterPath="$PROJECT_DIR$/src/lib/component/utils/modal.component.svelte" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/lib/front-service/shop.front-service.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/lib/front-service/shop.front-service.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/routes/api/shop/seller/article.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/api/shop/seller/article.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/routes/cdn/public/image/[type]/[image].ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/cdn/public/image/[type]/[image].ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/routes/utilisateur/espace-vendeur/[route].svelte" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/utilisateur/espace-vendeur/[route].svelte" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/svelte.config.js" beforeDir="false" afterPath="$PROJECT_DIR$/svelte.config.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -107,11 +110,11 @@
       <recent name="C:\Users\123\Desktop\Site\HiroTeam_website\static\logo" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/cdn/image/article" />
       <recent name="$PROJECT_DIR$/src/routes/cdn/public/image/[type]" />
       <recent name="$PROJECT_DIR$/src/routes/cdn/public/image" />
       <recent name="$PROJECT_DIR$/src/routes/cdn/public" />
       <recent name="$PROJECT_DIR$" />
-      <recent name="C:\Users\123\Desktop\Site\HiroTeam_website\src\cdn\article-image" />
     </key>
   </component>
   <component name="RunManager" selected="npm.dev (1)">
@@ -209,7 +212,9 @@
       <workItem from="1645230631621" duration="68000" />
       <workItem from="1645524285241" duration="676000" />
       <workItem from="1645688675946" duration="139000" />
-      <workItem from="1645695192366" duration="1843000" />
+      <workItem from="1645695192366" duration="1926000" />
+      <workItem from="1645711781759" duration="4472000" />
+      <workItem from="1645781188325" duration="5555000" />
     </task>
     <task id="LOCAL-00001" summary="css change">
       <created>1643902162278</created>
@@ -225,7 +230,14 @@
       <option name="project" value="LOCAL" />
       <updated>1291935968750</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="start get image">
+      <created>1645697211466</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1645697211466</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -268,7 +280,8 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="css change" />
     <MESSAGE value="Login/register" />
-    <option name="LAST_COMMIT_MESSAGE" value="Login/register" />
+    <MESSAGE value="start get image" />
+    <option name="LAST_COMMIT_MESSAGE" value="start get image" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
