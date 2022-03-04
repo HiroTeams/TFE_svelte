@@ -6,13 +6,21 @@ const config = {
 	// Consult https://github.com/sveltejs/svelte-preprocess
 	// for more information about preprocessors
 	preprocess: preprocess(),
-	vite: {
-		optimizeDeps: {
-			include: ['sharp']
-		},
-	},
+	//vite: {
+	//	optimizeDeps: {
+	//		include: ['sharp']
+	//	},
+	//},
 	kit: {
-		adapter: adapter(),
+
+		adapter: adapter({
+			env: {
+				host: 'HOST',
+				port: 'PORT',
+				origin: 'ORIGIN'
+			}
+		})
+
 	}
 };
 

@@ -1,20 +1,21 @@
 <script lang="ts">
-    import NavLink from './nav-link.component.svelte';
-    import {logout} from "$lib/front-service/auth.front-service";
-    import {SimpleUserModel} from "../model/user/simple-user.model";
-    import {clickOutside} from "../event/clickOutside";
-    import {UserRoleEnum} from "../enum/user-role.enum";
+    import NavLink from '../lib/component/nav-link.component.svelte';
+    import {logout} from "../lib/front-service/auth.front-service";
+    import {SimpleUserModel} from "../lib/model/user/simple-user.model";
+    import {clickOutside} from "../lib/event/clickOutside";
+    import {UserRoleEnum} from "../lib/enum/user-role.enum";
     import {getStores} from "$app/stores";
-    import {getRandomMinecraftPseudo} from "../utils/random-head.util";
+    import {getRandomMinecraftPseudo} from "../lib/utils/random-head.util";
+    import {onMount} from "svelte";
 
     const { session } = getStores();
 
     export let user: SimpleUserModel|undefined = $session;
-
     session.subscribe((newSession) => {
         newSession && (newSession.randomHead = getRandomMinecraftPseudo());
         user = newSession
     });
+
 
     export const onLogout = async () => {
         await fetch('/api/user/logout', {method: 'POST', credentials: 'same-origin'});

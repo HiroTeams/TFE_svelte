@@ -4,7 +4,7 @@ import {isValidDto} from "$lib/utils/dto-validation.util";
 import {ErrorResponse} from "$lib/response/error.response";
 import * as bcrypt from 'bcrypt';
 import * as dotenv from "dotenv";
-import * as jwt from "jsonwebtoken";
+import jwt from "jsonwebtoken";
 import { serialize } from 'cookie';
 import {SuccessResponse} from "$lib/response/success.response";
 // @ts-ignore

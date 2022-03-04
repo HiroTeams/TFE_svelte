@@ -134,7 +134,7 @@
     color: #000;
     content: '';
     height: 110vh;
-    background-image: linear-gradient(to top, rgba(19, 21, 25, 0.3), rgba(19, 21, 25, 0.3)), url("/image/background/minecraft§_bg.png");
+    background-image: linear-gradient(to top, rgba(19, 21, 25, 0.3), rgba(19, 21, 25, 0.3)), url("/image/background/minecraft§_bg.webp");
     background-size: cover;
     display: flex;
     align-items: center;

@@ -11,9 +11,6 @@
         if (session.role === UserRoleEnum.CLIENT) {
             return new RedirectResponse(302, 'Found', '/');
         }
-        const routes = ['mes-articles', 'historique-achats'];
-        const route = params.route;
-        if (!routes.includes(route)) return new RedirectResponse(302, 'Found', './' + routes[0]);
         return {
             props: {
                 route: params.route
@@ -22,22 +19,13 @@
     }
 </script>
 <script lang="ts">
-    import SubNav from '$lib/component/sub-navbar.component.svelte';
-    import SellerArticles from '$lib/component/seller-space/seller-articles.component.svelte';
-    import AddArticleModal from '$lib/component/seller-space/modal/add-article.modal.svelte';
-    import {isShowModal} from "../../../store";
-    import {emitCategories} from "../../../lib/front-service/shop.front-service";
+    import SubNav from '../../_sub-navbar.component.svelte';
 
     export let route: string;
     export let subNav;
 
-    export const toggleModal = () => {
-        isShowModal.set(!$isShowModal);
-    }
 
-    emitCategories();
 </script>
-<AddArticleModal isShow="{$isShowModal}"/>
 <SubNav title="Espace vendeur" bind:resetNavigation={subNav}/>
 <div class="container">
     <div class="container-in">
@@ -46,10 +34,10 @@
                 <h3 class="title-font">Gerer votre profil vendeur</h3>
             </div>
             <div class="right-side text-white">
-                <div class="button" on:click={toggleModal}>
+                <a href="./ajouter-article" class="button text-white" style="text-decoration: unset">
                     <span class="add-icon">+</span>
                     <p class="normal-font">Ajouter un article</p>
-                </div>
+                </a>
             </div>
         </div>
         <div class="container-body normal-font">
@@ -60,12 +48,7 @@
                 </ul>
             </div>
             <div class="right-side text-white">
-                {#if route === 'mes-articles'}
-                    <SellerArticles/>
-                {/if}
-                {#if route === 'historique-achats'}
-                    <SellerArticles/>
-                {/if}
+                <slot/>
             </div>
         </div>
     </div>

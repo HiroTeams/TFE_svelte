@@ -1,6 +1,5 @@
 import {writable} from "svelte/store";
 import type {Category, Article} from '@prisma/client';
-import {browser} from "$app/env";
 
 export const categoriesWritable = writable<Category[]>([]);
 

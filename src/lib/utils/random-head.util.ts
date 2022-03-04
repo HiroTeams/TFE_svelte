@@ -1,3 +1,5 @@
+import {browser} from "$app/env";
+
 const pseudos = [
     'tofwashere',
     'Giovanka',

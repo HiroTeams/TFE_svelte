@@ -21,7 +21,10 @@ export const get: RequestHandler = async ({locals, url}: { local: App.Locals }) 
             category: true
         },
         take: maxItemPerPage,
-        skip: page * maxItemPerPage
+        skip: page * maxItemPerPage,
+        orderBy: {
+            id: 'desc'
+        }
     })
     return new SuccessResponse(200, 'OK', articles);
 };

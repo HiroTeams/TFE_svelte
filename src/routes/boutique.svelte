@@ -1,5 +1,5 @@
 <script lang="ts">
-    import SubNav from '$lib/component/sub-navbar.component.svelte';
+    import SubNav from './_sub-navbar.component.svelte';
     export let categories = [
         {name: 'Plugin'},
         {name: 'Map'},

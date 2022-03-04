@@ -12,7 +12,7 @@
     }
 </script>
 <script lang="ts">
-    import SubNav from '$lib/component/sub-navbar.component.svelte';
+    import SubNav from '../_sub-navbar.component.svelte';
     import {isValidForm} from "../../lib/utils/dto-validation.util";
     import {RegisterDto} from "../../lib/dto/register.dto";
     import {goto} from '$app/navigation';
