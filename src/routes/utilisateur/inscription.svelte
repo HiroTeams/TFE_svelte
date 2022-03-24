@@ -16,16 +16,15 @@
     import {isValidForm} from "../../lib/utils/dto-validation.util";
     import {RegisterDto} from "../../lib/dto/register.dto";
     import {goto} from '$app/navigation';
+    import {formToObject} from "../../lib/utils/form.util";
 
     export let errorsMessages: Array<string> = [];
 
     export const onRegister = async (e) => {
         errorsMessages = [];
         const formData = new FormData(e.target);
-        const data = {};
-        for (let field of formData) {
-            const [key, value] = field;
-            data[key] = value;
+        const data = formToObject(formData);
+        for (const key of Object.keys(data)){
             document.getElementById(key).classList.remove('border-red');
         }
         const errors = await isValidForm(new RegisterDto(data));

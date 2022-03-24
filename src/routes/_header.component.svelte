@@ -6,7 +6,6 @@
     import {UserRoleEnum} from "../lib/enum/user-role.enum";
     import {getStores} from "$app/stores";
     import {getRandomMinecraftPseudo} from "../lib/utils/random-head.util";
-    import {onMount} from "svelte";
 
     const { session } = getStores();
 

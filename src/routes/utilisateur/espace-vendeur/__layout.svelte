@@ -31,7 +31,7 @@
     <div class="container-in">
         <div class="container-header">
             <div class="left-side text-white title-font">
-                <h3 class="title-font">Gerer votre profil vendeur</h3>
+                <h3 class="title-font">Gerez votre profil vendeur</h3>
             </div>
             <div class="right-side text-white">
                 <a href="./ajouter-article" class="button text-white" style="text-decoration: unset">

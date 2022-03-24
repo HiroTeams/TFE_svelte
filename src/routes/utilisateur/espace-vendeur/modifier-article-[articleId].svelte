@@ -22,6 +22,10 @@
 <script lang="ts">
     import {onMount} from "svelte";
     import {categoriesWritable, emitCategories} from "../../../lib/front-service/shop.front-service";
+    import {formToObject} from "../../../lib/utils/form.util";
+    import {encode} from "base64-arraybuffer";
+    import {isValidForm} from "../../../lib/utils/dto-validation.util";
+    import {AddArticleDto} from "../../../lib/dto/add-article.dto";
 
     export let article;
 
@@ -34,8 +38,29 @@
     let fileInput;
     let fileText = "Fichier de l'article";
 
-    const onUpdateArticle = () => {
+    const onUpdateArticle = async (e) => {
+        const formData = new FormData(e.target);
+        const data = formToObject(formData);
+        if (noQuantity){
+            data.quantity = -1;
+        }
+        const select = document.getElementById('categoryId');
+        const value = select.options[select.selectedIndex].value;
+        data.categoryId = +value;
+        if (data.price) {
+            data.price = +data.price;
+        }
+        if (data.quantity && !noQuantity) {
+            data.quantity = +data.quantity;
+        }
+        if (data.image.name === '') {
+            delete data.image;
+        } else {
+            data.imageName = data.image.name;
+            data.image = encode(await data.image.arrayBuffer());
+        }
 
+        console.log(data.file);
     }
     onMount(() => {
         if (article.quantity > -1){
@@ -236,14 +261,14 @@
       }
       .file-control {
         div {
-          width: 80%;
+          width: 60%;
           border: 2px solid #ddd;
           display: flex;
           align-items: center;
           justify-content: center;
           font-weight: bold;
           color: #ccc;
-          height: 100px;
+          height: 150px;
           position: relative;
           margin-top: 35px;
           margin-right: auto;
@@ -264,7 +289,9 @@
         }
 
         img {
-          max-height: 100px;
+          max-height: 150px;
+          width: 100%;
+          object-fit: cover;
         }
       }
 

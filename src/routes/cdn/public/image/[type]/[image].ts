@@ -28,5 +28,7 @@ export const get: RequestHandler = async ({params, url}) => {
     image = await sharp(image)
         .resize(resize)
         .toBuffer();
-    return new ImageResponse(image);
+    return new ImageResponse(image, {
+        "Cache-Control": "max-age=600"
+    });
 }

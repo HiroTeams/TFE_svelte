@@ -22,6 +22,7 @@
     import {LoginDto} from "$lib/dto/login.dto";
     import {login} from "$lib/front-service/auth.front-service";
     import {getStores} from "$app/stores";
+    import {formToObject} from "../../lib/utils/form.util";
     export let justRegister: boolean;
     export let username: string;
     export let errorsMessages = [];
@@ -32,10 +33,8 @@
         errorsMessages = [];
         justRegister = false;
         const formData = new FormData(e.target);
-        const data = {};
-        for (let field of formData) {
-            const [key, value] = field;
-            data[key] = value;
+        const data = formToObject(formData);
+        for (const key of Object.keys(data)){
             document.getElementById(key).classList.remove('border-red');
         }
         const permanent = data["permanent"];

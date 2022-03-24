@@ -5,10 +5,11 @@
     import {isValidForm} from "../../../lib/utils/dto-validation.util";
     import {AddArticleDto} from "../../../lib/dto/add-article.dto";
     import {goto} from '$app/navigation';
+    import {formToObject} from "../../../lib/utils/form.util";
 
     export let article;
 
-    let categories: Category[] = [];
+    let categories = [];
     let imageInput;
     let image;
     let placeholder;
@@ -51,10 +52,8 @@
 
     const onAddArticle = async (e) => {
         const formData = new FormData(e.target);
-        const data = {};
-        for (let field of formData) {
-            const [key, value] = field;
-            data[key] = value;
+        const data = formToObject(formData);
+        for (const key of Object.keys(data)){
             document.getElementById(key).classList.remove('border-red');
         }
         if (noQuantity){
@@ -256,14 +255,14 @@
 
       .file-control {
         div {
-          width: 80%;
+          width: 60%;
           border: 2px solid #ddd;
           display: flex;
           align-items: center;
           justify-content: center;
           font-weight: bold;
           color: #ccc;
-          height: 100px;
+          height: 150px;
           position: relative;
           margin-top: 35px;
           margin-right: auto;
@@ -284,7 +283,9 @@
         }
 
         img {
-          max-height: 100px;
+          max-height: 150px;
+          width: 100%;
+          object-fit: cover;
         }
       }
 

@@ -1,12 +1,15 @@
 export class ImageResponse{
-    public headers = {
-        'content-type': 'image/png'
-    };
+    public headers: object;
     public status: number = 200;
     public body: Buffer;
     constructor(
-        image: Buffer
+        image: Buffer,
+        headers = {}
     ) {
         this.body = image;
+        this.headers = {
+            ...headers,
+            'content-type': 'image/png'
+        }
     }
 }
