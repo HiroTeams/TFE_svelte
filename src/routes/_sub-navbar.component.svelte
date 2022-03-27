@@ -1,6 +1,10 @@
 <script lang="ts">
     import {page} from '$app/stores'
     export let title;
+    export let subTitle = true;
+    if (subTitle === 'false'){
+        subTitle = false;
+    }
     let currentUrl = $page.url.pathname.substring(1).split('/');
     export let navigation = currentUrl.length === 1 ? '' : currentUrl.join('    /    ');
 
@@ -14,9 +18,11 @@
     <div class="left-side text-white">
         <h1>{title}</h1>
     </div>
-    <div class="right-side text-white">
-        <h3>{navigation}</h3>
-    </div>
+    {#if subTitle}
+        <div class="right-side text-white">
+            <h3>{navigation}</h3>
+        </div>
+    {/if}
 </div>
 
 <style lang="scss">

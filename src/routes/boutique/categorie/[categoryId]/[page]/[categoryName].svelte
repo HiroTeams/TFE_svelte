@@ -1,4 +1,5 @@
 <script lang="ts" context="module">
+    export const router = false;
     export const load = ({params}) => {
         return {
             props: {
@@ -11,34 +12,33 @@
 
 <script lang="ts">
     import {onMount} from "svelte";
-    import {articlesWritable, emitArticles} from "../../../../lib/front-service/shop.front-service";
+    import {articlesWritable, emitArticles} from "$lib/front-service/shop.front-service";
 
     export let categoryId: number;
     export let page: number;
     let articles = [];
     onMount(() => {
-       articlesWritable.subscribe((allArticles) => {
-          articles = allArticles;
-       });
-       emitArticles(page, categoryId);
+        articlesWritable.subscribe((allArticles) => {
+            articles = allArticles;
+        });
+        emitArticles(page, categoryId);
     });
-
 </script>
 
 <div class="container">
     {#each articles as article}
-        <a href="./modifier-article-{article.id}" class="item-box text-black">
+        <a href="/boutique/article/{article.id}/{article.name}" class="item-box text-black">
             <div class="image-container">
                 <img src="/cdn/public/image/article/{article.image}?width=250" alt="article-image"
                      class="article-image">
             </div>
             <div class="item-content">
                 <h3>{article.name}</h3>
+                <h4><u>Autheur</u>: {article.user.username}</h4>
                 <hr>
                 <p class="article-info">
                     {article.price / 100}€
                     {#if article.quantity > -1}- Quantité {article.quantity}{/if} <br>
-                    Autheur: {article.user.username}
                 </p>
                 <p class="article-description">
                     {article.description}
@@ -46,16 +46,17 @@
             </div>
         </a>
     {/each}
-    <div>
-        <p>=</p>
-        <p>=</p>
-    </div>
+    <!-- <div>
+         <p>=</p>
+         <p>=</p>
+     </div>!-->
 </div>
 
 <style lang="scss">
   .container {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
+    margin-top: -15px;
 
     .item-box:hover {
       transform: scale(1.01);
@@ -99,6 +100,10 @@
         h3 {
           margin: 0;
           padding-top: 5px;
+        }
+
+        h4 {
+          margin: 0;
         }
 
         hr {

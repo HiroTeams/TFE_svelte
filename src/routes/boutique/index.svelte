@@ -1,11 +1,11 @@
-<script>
-    // @ts-ignore
-    import {goto} from "$app/navigation";
-    import {onMount} from "svelte";
-    import {categoriesWritable} from "../../lib/front-service/shop.front-service";
-    onMount(async () => {
-        const firstCategory = $categoriesWritable[0];
-        console.log(`/boutique/0/${firstCategory.id}/${firstCategory.name}`)
-        goto(`/boutique/0/${firstCategory.id}/${firstCategory.name}`)
-    });
+<script lang="ts" context="module">
+    import {RedirectResponse} from "../../lib/response/redirect.response";
+
+    export const load = async ({fetch}) => {
+        const res = await fetch('/api/shop/categories');
+        const json = await res.json();
+        const body = json.body;
+        const firstCategory = body[0];
+        return new RedirectResponse(302, 'Found', `/boutique/categorie/${firstCategory.id}/0/${firstCategory.name}`);
+    }
 </script>

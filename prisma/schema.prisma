@@ -9,19 +9,20 @@ datasource db {
 }
 
 model Article {
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-  id          Int      @id @default(autoincrement())
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  id          Int            @id @default(autoincrement())
   name        String
   description String
   price       Int
   quantity    Int
-  image       String   @default("default_image.png")
+  image       String         @default("default_image.png")
   file        String
   categoryId  Int
   userId      Int
-  category    Category @relation(fields: [categoryId], references: [id])
-  user        User     @relation(fields: [userId], references: [id])
+  category    Category       @relation(fields: [categoryId], references: [id])
+  user        User           @relation(fields: [userId], references: [id])
+  caddy       CaddyArticle[]
 
   @@index([categoryId], map: "Article_categoryId_fkey")
   @@index([userId], map: "Article_userId_fkey")
@@ -34,13 +35,26 @@ model Category {
 }
 
 model User {
-  id       Int       @id @default(autoincrement())
-  email    String    @unique
-  username String    @unique
+  id       Int           @id @default(autoincrement())
+  email    String        @unique
+  username String        @unique
   password String
   salt     String
-  role     Role      @default(client)
+  role     Role          @default(client)
   articles Article[]
+  caddy    CaddyArticle[]
+}
+
+model CaddyArticle {
+  id        Int     @id @default(autoincrement())
+  userId    Int
+  articleId Int
+  quantity  Int     @default(0)
+  article   Article @relation(fields: [articleId], references: [id])
+  user      User    @relation(fields: [userId], references: [id])
+
+  @@index([articleId], map: "Caddy_articleId_fkey")
+  @@index([userId], map: "Caddy_userId_fkey")
 }
 
 enum Role {

@@ -1,16 +1,42 @@
 <script lang="ts">
     import SubNav from '../_sub-navbar.component.svelte';
     import {onMount} from "svelte";
-    import {categoriesWritable, emitCategories} from "../../lib/front-service/shop.front-service";
+    import {
+        caddyWritable,
+        categoriesWritable,
+        emitCaddy,
+        emitCategories
+    } from "../../lib/front-service/shop.front-service";
+    import {getStores} from "$app/stores";
+
     export let route: string;
     export let subNav;
     let categories = [];
+
+    let caddyArticles = [];
+    let totalArticles = 0;
+    const {session} = getStores();
     onMount(async () => {
         categoriesWritable.subscribe((allCategories) => categories = allCategories);
         await emitCategories();
+        if ($session){
+            caddyWritable.subscribe((allCaddyArticles) => {
+                caddyArticles = allCaddyArticles
+                totalArticles = getNumberOfArticles();
+            });
+            await emitCaddy();
+        }
     });
+
+    const getNumberOfArticles = (): number => {
+        let total = 0;
+        for (const {quantity} of caddyArticles){
+            total += quantity;
+        }
+        return total;
+    }
 </script>
-<SubNav title="Boutique" bind:resetNavigation={subNav}/>
+<SubNav title="Boutique" bind:resetNavigation={subNav} subTitle="false"/>
 <div class="container">
     <div class="container-in">
         <div class="container-header">
@@ -18,8 +44,11 @@
                 <h3 class="title-font">Faites vos achats ici !</h3>
             </div>
             <div class="right-side text-white">
-                <a href="./ajouter-article" class="button text-white" style="text-decoration: unset">
-                    <p class="normal-font">Mon panier</p>
+                <a href="/boutique/panier" class="button text-white" style="text-decoration: unset">
+                    <img src="/logo/caddy.png" alt="panier" class="caddy-icon">
+                    <p class="normal-font">
+                        Mon panier {totalArticles === 0 ? '' : '(' + totalArticles + ')'}
+                    </p>
                 </a>
             </div>
         </div>
@@ -27,7 +56,7 @@
             <div class="left-side">
                 <ul>
                     {#each categories as category}
-                        <li><a href="/boutique/0/{category.id}/{category.name}" class="text-black">{category.name}</a></li>
+                        <li><a href="/boutique/categorie/{category.id}/0/{category.name}" class="text-black">{category.name}</a></li>
                     {/each}
                 </ul>
             </div>
@@ -70,11 +99,17 @@
           align-items: center;
           background-color: #B31C23;
           border-radius: 5px;
-          padding-right: 15px;
-          padding-left: 15px;
+          padding-right: 50px;
+          padding-left: 50px;
           margin-bottom: 3px;
           cursor: pointer;
-
+          .caddy-icon{
+            margin-right: 5px;
+            width: 30px;
+          }
+          .normal-font:hover {
+            text-decoration: underline;
+          }
         }
 
         .button:hover {

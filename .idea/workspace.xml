@@ -27,26 +27,28 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="b13219e1-ebe2-47e1-8dc4-64fe72fcd67d" name="Default Changelist" comment="">
-      <change afterPath="$PROJECT_DIR$/src/lib/dto/update-article.dto.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/lib/utils/form.util.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/routes/api/shop/article.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/routes/boutique/[page]/[categoryId]/[categoryName].svelte" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/routes/boutique/__layout.svelte" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/routes/cdn/private/file/[fileName].ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.env" beforeDir="false" afterPath="$PROJECT_DIR$/.env" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/lib/dto/add-caddy.dto.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/routes/api/shop/seller/articles.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/routes/api/user/caddy/index.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/routes/api/user/caddy/remove/[quantity]/[articleId].ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/routes/boutique/article/[articleId]/[articleName].svelte" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/routes/boutique/panier.svelte" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/logo/caddy.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/logo/delete.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/logo/paypal.png" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/prisma/migrations/20220217002813_init/migration.sql" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/prisma/migrations/migration_lock.toml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/prisma/schema.prisma" beforeDir="false" afterPath="$PROJECT_DIR$/prisma/schema.prisma" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/lib/front-service/shop.front-service.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/lib/front-service/shop.front-service.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/lib/response/image.response.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/lib/response/image.response.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/routes/_header.component.svelte" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/_header.component.svelte" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/routes/_sub-navbar.component.svelte" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/_sub-navbar.component.svelte" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/routes/api/shop/article.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/api/shop/articles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/routes/api/shop/article/[articleId].ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/api/shop/article/[articleId].ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/routes/api/shop/category.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/api/shop/categories.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/routes/api/shop/seller/article.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/api/shop/seller/article.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/routes/boutique.svelte" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/boutique/index.svelte" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/routes/cdn/public/image/[type]/[image].ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/cdn/public/image/[type]/[image].ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/routes/utilisateur/connexion.svelte" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/utilisateur/connexion.svelte" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/routes/utilisateur/espace-vendeur/__layout.svelte" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/utilisateur/espace-vendeur/__layout.svelte" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/routes/utilisateur/espace-vendeur/ajouter-article.svelte" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/utilisateur/espace-vendeur/ajouter-article.svelte" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/routes/utilisateur/espace-vendeur/modifier-article-[articleId].svelte" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/utilisateur/espace-vendeur/modifier-article-[articleId].svelte" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/routes/utilisateur/inscription.svelte" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/utilisateur/inscription.svelte" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/svelte.config.js" beforeDir="false" afterPath="$PROJECT_DIR$/svelte.config.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/routes/boutique/[page]/[categoryId]/[categoryName].svelte" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/boutique/categorie/[categoryId]/[page]/[categoryName].svelte" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/routes/boutique/__layout.svelte" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/boutique/__layout.svelte" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/routes/boutique/index.svelte" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/boutique/index.svelte" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -69,9 +71,11 @@
         <option value="add-article.modal" />
         <option value="modifier-article-[articleId]" />
         <option value="_back-navbar.component" />
-        <option value="TypeScript File" />
         <option value="__layout" />
         <option value="[categoryName]-[categoryId]" />
+        <option value="[articleName]" />
+        <option value="panier" />
+        <option value="TypeScript File" />
       </list>
     </option>
   </component>
@@ -117,14 +121,14 @@
       <recent name="C:\Users\123\Desktop\Site\HiroTeam_website\static\image\background" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
-      <recent name="$PROJECT_DIR$/src/routes/boutique/[page]/[categoryId]" />
-      <recent name="$PROJECT_DIR$/src/routes/boutique" />
-      <recent name="$PROJECT_DIR$/src/routes/index" />
-      <recent name="C:\Users\123\Desktop\Site\HiroTeam_website\static\logo" />
-      <recent name="C:\Users\123\Desktop\Site\HiroTeam_website\src\lib\component" />
+      <recent name="$PROJECT_DIR$/src/routes/api/user/caddy/remove/[quantity]" />
+      <recent name="$PROJECT_DIR$/src/routes/api/user/caddy/remove" />
+      <recent name="$PROJECT_DIR$/src/routes/api/user/caddy" />
+      <recent name="$PROJECT_DIR$/src/routes/boutique/category" />
+      <recent name="$PROJECT_DIR$/src/routes/boutique/[categoryId]/[page]" />
     </key>
   </component>
-  <component name="RunManager" selected="npm.dev (1)">
+  <component name="RunManager" selected="npm.build">
     <configuration name="build" type="js.build_tools.npm" temporary="true" nameIsGenerated="true">
       <package-json value="$PROJECT_DIR$/package.json" />
       <command value="run" />
@@ -177,8 +181,8 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="npm.dev (1)" />
         <item itemvalue="npm.build" />
+        <item itemvalue="npm.dev (1)" />
         <item itemvalue="npm.dev" />
         <item itemvalue="npm.start:dev" />
         <item itemvalue="npm.start" />
@@ -233,6 +237,9 @@
       <workItem from="1647525492386" duration="1695000" />
       <workItem from="1647874167695" duration="1807000" />
       <workItem from="1648131141118" duration="4257000" />
+      <workItem from="1648149568014" duration="76000" />
+      <workItem from="1648200348338" duration="5454000" />
+      <workItem from="1648250878036" duration="10786000" />
     </task>
     <task id="LOCAL-00001" summary="css change">
       <created>1643902162278</created>
@@ -255,7 +262,14 @@
       <option name="project" value="LOCAL" />
       <updated>1645697211466</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="start shop">
+      <created>1648149622431</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1648149622431</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -282,7 +296,7 @@
                   <entry key="branch">
                     <value>
                       <list>
-                        <option value="origin/main" />
+                        <option value="main" />
                       </list>
                     </value>
                   </entry>
@@ -299,7 +313,8 @@
     <MESSAGE value="css change" />
     <MESSAGE value="Login/register" />
     <MESSAGE value="start get image" />
-    <option name="LAST_COMMIT_MESSAGE" value="start get image" />
+    <MESSAGE value="start shop" />
+    <option name="LAST_COMMIT_MESSAGE" value="start shop" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
