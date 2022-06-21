@@ -12,8 +12,11 @@ import {SimpleUserModel} from "$lib/model/user/simple-user.model";
 import {prisma} from "$lib/database";
 dotenv.config();
 
+const lastLogin = {};
+
 // @ts-ignore
 export const post: RequestHandler = async ({request, url}) => {
+    console.log(url)
     const body = await request.json();
     const loginDto = new LoginDto(body);
     const isValid = await isValidDto(loginDto);

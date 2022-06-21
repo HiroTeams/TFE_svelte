@@ -6,16 +6,23 @@
     import {UserRoleEnum} from "../lib/enum/user-role.enum";
     import {getStores} from "$app/stores";
     import {getRandomMinecraftPseudo} from "../lib/utils/random-head.util";
+    import {onMount} from "svelte";
 
     const { session } = getStores();
 
     export let user: SimpleUserModel|undefined = $session;
-    session.subscribe((newSession) => {
-        newSession && (newSession.randomHead = getRandomMinecraftPseudo());
-        user = newSession
-    });
-
-
+    onMount(() => {
+        session.subscribe((newSession) => {
+            if (newSession){
+                const profilePicture = localStorage.getItem('ProfilePicture');
+                if (!profilePicture){
+                    newSession.randomHead = getRandomMinecraftPseudo();
+                    localStorage.setItem('ProfilePicture', newSession.randomHead);
+                }
+            }
+            user = newSession
+        });
+    })
     export const onLogout = async () => {
         await fetch('/api/user/logout', {method: 'POST', credentials: 'same-origin'});
         logout(session);
@@ -38,9 +45,6 @@
     </div>
     <div class="right-side">
         {#if user}
-            <div class="button logout" on:click={onLogout}>
-                <img src="/image/turn-off.png" alt="déconnexion" width="55px">Off
-            </div>
             <div class="button profil-button">
                 <img src="/image/magic-wand.png" alt="baguette-magique" width="45px">
                 <p>Hey <span style="text-decoration: underline">{user.username}</span></p>
@@ -51,9 +55,9 @@
                 <p>Profil</p>
                 <div id="profilDropdown" class="profil-dropdown">
                     <div class="profil-dropdown-in">
-                        <a href="/" class="text-black">Mon profil</a>
-                        <a href="/" class="text-black">Mon panier</a>
-                        <a href="/" class="text-black">Mes achats</a>
+                        <a href="/utilisateur/profil" class="text-black">Mon profil</a>
+                        <a href="/boutique/panier" class="text-black">Mon panier</a>
+                        <a href="/utilisateur/mes-achats" class="text-black">Mes achats</a>
 
 
                         {#if user.role !== UserRoleEnum.CLIENT}
@@ -88,11 +92,11 @@
                 <NavLink href="/boutique">Boutique</NavLink>
             </li>
             <li>
-                <NavLink href="/nos-plugins">Nos plugins</NavLink>
+                <NavLink href="https://github.com/HiroshimaTeam">Nos plugins</NavLink>
             </li>
-            <li>
+           <!-- <li>
                 <NavLink href="/contact">Contact</NavLink>
-            </li>
+            </li>-->
         </ul>
     </div>
     <div class="right-side">
@@ -109,7 +113,7 @@
 <style lang="scss">
   .header {
     background-color: #B31C23;
-    height: 75px;
+    height: 60px;
     border-bottom: solid 1px black;
     display: flex;
 
@@ -120,7 +124,10 @@
       a {
         height: 100%;
       }
-
+      img{
+        object-fit: cover;
+        height: 100%;
+      }
       img:hover {
         cursor: pointer;
         transition: 1s;
@@ -146,7 +153,7 @@
         padding-right: 30px;
         cursor: pointer;
         display: flex;
-        font-family: "SyperMercadoOne";
+        font-family: "InterBold";
       }
 
       .button:hover {
@@ -157,15 +164,12 @@
         cursor: default;
         box-shadow: unset !important;
       }
-      .connection{
-        padding-right: 55px;
-        padding-left: 55px;
-      }
       .profilHead {
         margin-right: 15px;
         border: solid 7px white;
         background-color: #5c0009;
         outline: black 1px solid;
+
       }
 
       .profil-dropdown {
@@ -174,9 +178,9 @@
         position: absolute;
         top: 0;
         right: 0;
-        width: 120%;
-        margin: 75px 0 0 0;
-        z-index: 10;
+        width: 140%;
+        margin: 60px 0 0 0;
+        z-index: 11;
         border: black solid 1px;
         box-shadow: 5px 5px 15px 5px rgba(0, 0, 0, 0.4);
         .profil-dropdown-in {
@@ -241,7 +245,7 @@
   }
 
   .nav-bar {
-    height: 50px;
+    height: 45px;
     border-bottom: solid 1px black;
     display: flex;
     justify-content: space-between;
@@ -263,7 +267,7 @@
           margin-top: auto;
           margin-bottom: auto;
           margin-right: 15px;
-          font-family: "SyperMercadoOne";
+          font-family: "InterBold";
         }
       }
     }

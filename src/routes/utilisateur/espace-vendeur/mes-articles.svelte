@@ -33,17 +33,17 @@
             </div>
         </a>
     {/each}
-    <div>
+    <!--<div>
         <p>=</p>
         <p>=</p>
-    </div>
+    </div>!-->
 </div>
 
 <style lang="scss">
   .container {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
-
+    margin-top: -15px;
     .item-box:hover {
       transform: scale(1.01);
       box-shadow: 0px 0px 6px 0px rgba(0, 0, 0, 0.62);

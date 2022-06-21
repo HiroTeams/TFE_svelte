@@ -1,33 +1,38 @@
 <script lang="ts" context="module">
     import type {Load} from "@sveltejs/kit";
     import {RedirectResponse} from "../../../lib/response/redirect.response";
+
     export const load: Load = async ({params, fetch, session}) => {
         const {articleId} = params;
-        const res = await fetch('/api/shop/article/ '+ articleId);
+        const res = await fetch('/api/shop/article/ ' + articleId);
         const json = await res.json();
-        if (json.status !== 200){
+        if (json.status !== 200) {
             return new RedirectResponse(302, 'Found', './mes-articles');
         }
         const body = json.body;
-        if (session.id !== body.userId){
+        if (session.id !== body.userId) {
             return new RedirectResponse(302, 'Found', './mes-articles');
         }
         return {
             props: {
-                article: body
+                article: body,
+                articleId: +articleId
             }
         };
     }
 </script>
 <script lang="ts">
     import {onMount} from "svelte";
-    import {categoriesWritable, emitCategories} from "../../../lib/front-service/shop.front-service";
+    import {categoriesWritable, emitCategories, emitUserArticles} from "../../../lib/front-service/shop.front-service";
     import {formToObject} from "../../../lib/utils/form.util";
     import {encode} from "base64-arraybuffer";
     import {isValidForm} from "../../../lib/utils/dto-validation.util";
-    import {AddArticleDto} from "../../../lib/dto/add-article.dto";
+    import {UpdateArticleDto} from "../../../lib/dto/update-article.dto";
+    import {goto} from '$app/navigation';
 
+    export let originalArticle;
     export let article;
+    export let articleId;
 
     let categories = [];
     let imageInput;
@@ -35,23 +40,30 @@
     let placeholder;
     let noQuantity = true;
 
+    let isImageModified = false;
+
     let fileInput;
     let fileText = "Fichier de l'article";
 
     const onUpdateArticle = async (e) => {
         const formData = new FormData(e.target);
         const data = formToObject(formData);
-        if (noQuantity){
+        if (noQuantity) {
             data.quantity = -1;
         }
         const select = document.getElementById('categoryId');
         const value = select.options[select.selectedIndex].value;
         data.categoryId = +value;
         if (data.price) {
-            data.price = +data.price;
+            data.price = +data.price * 100;
         }
         if (data.quantity && !noQuantity) {
             data.quantity = +data.quantity;
+        }
+        for (const [key, value] of Object.entries(data)) {
+            if (originalArticle[key] === value) {
+                delete data[key];
+            }
         }
         if (data.image.name === '') {
             delete data.image;
@@ -59,15 +71,41 @@
             data.imageName = data.image.name;
             data.image = encode(await data.image.arrayBuffer());
         }
-
-        console.log(data.file);
+        if (data.file.name === '') {
+            delete data.file;
+        } else {
+            data.fileName = data.file.name;
+            data.file = encode(await data.file.arrayBuffer());
+        }
+        if (Object.keys(data).length === 0) return;
+        let errors = await isValidForm(new UpdateArticleDto(data));
+        errors.splice(errors.indexOf('id'))
+        if (errors.length !== 0) {
+            for (const id of errors) {
+                document.getElementById(id).classList.add('shake', 'border-red');
+                setTimeout(() => {
+                    document.getElementById(id).classList.remove('shake');
+                }, 350)
+            }
+            return;
+        }
+        data.id = articleId;
+        const submit = await fetch('/api/shop/seller/article', {
+            method: 'PATCH',
+            body: JSON.stringify(data)
+        });
+        if (submit.status === 200) {
+            await emitUserArticles(0);
+            goto('./mes-articles');
+        }
     }
     onMount(() => {
-        if (article.quantity > -1){
+        if (article.quantity > -1) {
             noQuantity = false
         }
         fileText = article.file;
-        document.getElementById('fileLabel').classList.add('text-black')
+        originalArticle = {...article};
+        document.getElementById('fileLabel').classList.add('text-black');
         categoriesWritable.subscribe((newCategories) => categories = newCategories);
         emitCategories();
     })
@@ -95,11 +133,21 @@
                 break;
         }
     }
+    export const onDelete = async () => {
+        const submit = await fetch('/api/shop/seller/article/delete/' + articleId, {
+            method: 'DELETE',
+        });
+        if (submit.status === 200) {
+            await emitUserArticles(0);
+            goto('./mes-articles');
+        }
+    }
 </script>
 
 <div class="container text-black">
     <div class="header">
         <h3>Modifier un article</h3>
+        <h5 on:click={onDelete}>[x] Supprimer</h5>
     </div>
     <hr>
     <form on:submit|preventDefault={onUpdateArticle}>
@@ -117,16 +165,19 @@
             </ul>
             <ul class="form-control">
                 <label for="description" class="form-control-item">Description</label>
-                <textarea id="description" name="description" class="form-control-item" value={article.description}></textarea>
+                <textarea id="description" name="description" class="form-control-item"
+                          value={article.description}></textarea>
             </ul>
             <ul class="form-control">
                 <label for="price" class="form-control-item">Prix</label>
-                <input type="number" step="0.01" id="price" name="price" class="form-control-item" value={article.price/100}>
+                <input type="number" step="0.01" id="price" name="price" class="form-control-item"
+                       value={article.price/100}>
             </ul>
             {#if !noQuantity}
                 <ul class="form-control">
                     <label for="quantity" class="form-control-item">Quantitité</label>
-                    <input type="number" id="quantity" name="quantity" class="form-control-item" value={article.quantity}>
+                    <input type="number" id="quantity" name="quantity" class="form-control-item"
+                           value={article.quantity}>
                 </ul>
             {/if}
             <ul class="form-control-checkbox">
@@ -137,7 +188,8 @@
                 <label for="categoryId" class="form-control-item">Categorie</label>
                 <select id="categoryId">
                     {#each categories as category}
-                        <option value="{category.id}" selected={article.categoryId === category.id && 'selected'}>{category.name}</option>
+                        <option value="{category.id}"
+                                selected={article.categoryId === category.id && 'selected'}>{category.name}</option>
                     {/each}
                 </select>
             </ul>
@@ -166,15 +218,26 @@
     margin: 0 100px;
     background-color: white;
     padding: 15px;
-    .header{
-      h3{
+    .header {
+      h3 {
         margin: 0;
       }
+      h5{
+        margin: 0;
+        color: red;
+        cursor: pointer;
+        font-size: 14px;
+      }
+      h5:hover{
+        text-decoration: underline;
+      }
     }
-    form{
-      textarea{
+
+    form {
+      textarea {
         font-family: 'SourceSansPro';
       }
+
       .container-body {
         margin-right: auto;
         margin-left: auto;
@@ -247,18 +310,22 @@
       .image {
         margin-top: -20px;
       }
-      .file-container{
+
+      .file-container {
         display: flex;
-        .download-button{
+
+        .download-button {
           margin-top: 5px;
           margin-left: 20px;
           cursor: pointer;
           transition: 100ms;
         }
-        .download-button:hover{
+
+        .download-button:hover {
           transform: scale(1.05);
         }
       }
+
       .file-control {
         div {
           width: 60%;

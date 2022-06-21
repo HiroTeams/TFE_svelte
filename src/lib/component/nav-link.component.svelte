@@ -1,10 +1,17 @@
 <script lang="ts">
     import {page} from '$app/stores'
 
-    $: isActive = $page.url.pathname === $$props.href;
+    const propsHref = $$props.href;
+    const urlPathName = $page.url.pathname;
+    let isActive = false;
+    if ($page.url.pathname === propsHref){
+        isActive = true;
+    } else if(propsHref === '/boutique' && urlPathName.startsWith(propsHref)){
+        isActive = true;
+    }
 </script>
 
-<a href="{$$props.href}" class:active={isActive}>
+<a href="{propsHref}" class:active={isActive}>
     <slot/>
 </a>
 

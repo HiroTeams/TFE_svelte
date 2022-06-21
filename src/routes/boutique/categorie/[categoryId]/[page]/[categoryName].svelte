@@ -38,7 +38,7 @@
                 <hr>
                 <p class="article-info">
                     {article.price / 100}€
-                    {#if article.quantity > -1}- Quantité {article.quantity}{/if} <br>
+                    {#if article.quantity > -1}- Quantité {article.quantity - article.inCaddyQuantity}{/if} <br>
                 </p>
                 <p class="article-description">
                     {article.description}

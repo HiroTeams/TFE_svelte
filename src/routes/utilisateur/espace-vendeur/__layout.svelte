@@ -44,7 +44,7 @@
             <div class="left-side">
                 <ul>
                     <li><a href="./mes-articles" class="text-black" on:click={subNav}>Mes articles</a></li>
-                    <li><a href="./historique-achats" class="text-black" on:click={subNav}>Historique d'achats</a></li>
+                    <li><a href="./historique-ventes" class="text-black" on:click={subNav}>Historique de ventes</a></li>
                 </ul>
             </div>
             <div class="right-side text-white">
@@ -119,13 +119,14 @@
           width: 100%;
           box-shadow: 2px 2px 5px 0px rgba(0, 0, 0, 0.2);
           border: 1px solid black;
+          border-radius: 5px;
+          background-color: white;
 
           li {
             padding-top: 10px;
             padding-bottom: 10px;
             text-align: center;
-            background-color: white;
-
+            border-bottom: solid black 1px;
             .text-black {
               text-decoration: unset;
             }

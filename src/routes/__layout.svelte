@@ -78,7 +78,7 @@
   }
 
   :global(.title-font) {
-    font-family: "SuperMercadoOne";
+    font-family: "InterBold";
   }
 
   :global(.normal-font) {

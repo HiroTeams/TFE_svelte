@@ -13,6 +13,7 @@
 <script lang="ts">
     import {caddyWritable, emitCaddy} from "../../lib/front-service/shop.front-service";
     import {onMount} from "svelte";
+    import {goto} from '$app/navigation';
 
     let caddyArticles = [];
     let totalPrice = 0;
@@ -25,8 +26,8 @@
     });
     const getTotalPrice = (): number => {
         let total = 0;
-        for (const {article} of caddyArticles) {
-            total += article.price;
+        for (const {article, quantity} of caddyArticles) {
+            total += article.price * quantity;
         }
         return total;
     }
@@ -52,6 +53,12 @@
             method: 'delete',
         });
         await emitCaddy();
+    }
+
+    const onOrder = async () => {
+        const res = await fetch('/api/order');
+        const json = await res.json();
+        goto(json.body.href);
     }
 </script>
 <div class="container">
@@ -100,7 +107,7 @@
     <div class="right-side text-black">
         <div class="body">
             <h2>Total: {totalPrice / 100}€</h2>
-            <div class="button">
+            <div class="button" on:click={onOrder}>
                 <img src="/logo/paypal.png" alt="paypal">
                 <p>Payer avec paypal</p>
             </div>

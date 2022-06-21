@@ -100,7 +100,7 @@
 
 
   h2 {
-    font-family: "SyperMercadoOne" !important;
+    font-family: "InterBold" !important;
   }
 
   .bold {

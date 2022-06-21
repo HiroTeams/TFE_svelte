@@ -4,6 +4,7 @@ import jwt from "jsonwebtoken";
 import * as dotenv from 'dotenv';
 // @ts-ignore
 import {SimpleUserModel} from "$lib/model/user/simple-user.model";
+import {prisma} from "$lib/database";
 dotenv.config();
 
 export const handle: Handle = async ({ event, resolve }) => {
@@ -18,11 +19,12 @@ export const handle: Handle = async ({ event, resolve }) => {
     } catch (e) { }
     if (payload){
         event.locals = payload;
+        // @ts-ignore
+        prisma.user.update({where: {id: payload.id}, data: {updatedAt: new Date()}}).finally();
     } else {
         event.locals = {};
     }
     const response = await resolve(event);
-    console.log('hook')
     return response;
 }
 

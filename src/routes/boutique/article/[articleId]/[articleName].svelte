@@ -18,6 +18,7 @@
 
     export let article;
     let successAddCaddy = false;
+    export let errorsMessages = [];
 
     const {session} = getStores();
 
@@ -26,15 +27,25 @@
             goto('/utilisateur/connexion')
             return;
         }
+        errorsMessages = [];
         successAddCaddy = false;
-        await fetch('/api/user/caddy', {
+        const res = await fetch('/api/user/caddy', {
             method: 'post',
             body: JSON.stringify({
                 articleId: article.id
             })
         });
-        await emitCaddy();
-        successAddCaddy = true;
+        const json = await res.json();
+        if (res.status === 200){
+            await emitCaddy();
+            successAddCaddy = true;
+            article.inCaddyQuantity++;
+        } else {
+            successAddCaddy = false;
+            errorsMessages = json.message;
+            console.log(errorsMessages)
+        }
+
     }
 </script>
 
@@ -52,6 +63,7 @@
     <div class="right-side">
         <div class="body">
             <h2>{article.price / 100}€</h2>
+            {#if article.quantity > -1}<h5>Quantité {article.quantity - article.inCaddyQuantity}</h5>{/if}
             <div class="button" on:click={onAddCaddy}>
                 Ajouter au panier
             </div>
@@ -59,7 +71,16 @@
         {#if successAddCaddy}
             <div class="success-text">
                 <p>
-                    Vous avez bien ajouter cette article
+                    Vous avez bien ajouté cette article
+                </p>
+            </div>
+        {/if}
+        {#if errorsMessages.length !== 0}
+            <div class="errorContainer text-white">
+                <p>
+                    {#each errorsMessages as error}
+                        {error} <br>
+                    {/each}
                 </p>
             </div>
         {/if}
@@ -106,9 +127,12 @@
         h2 {
           padding-top: 15px;
           margin: 0;
-          padding-bottom: 15px;
+          padding-bottom: 5px;
         }
-
+        h5{
+          margin: 0;
+          padding-bottom: 10px;
+        }
         .button {
           padding-top: 15px;
           padding-bottom: 15px;
@@ -122,7 +146,22 @@
           box-shadow: 2px 2px 5px 0px rgba(0, 0, 0, 0.2);
         }
       }
+      .errorContainer {
 
+        background-color: red;
+        border-radius: 5px;
+        padding-bottom: 20px;
+        padding-top: 20px;
+        margin-top: -5px;
+        z-index: 0;
+        animation: translateDown 0.5s;
+
+        p {
+          padding-right: 25px;
+          padding-left: 25px;
+          margin: 0;
+        }
+      }
       .success-text {
         background-color: green;
         border-radius: 5px;

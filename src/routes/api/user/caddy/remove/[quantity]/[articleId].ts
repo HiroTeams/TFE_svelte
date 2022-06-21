@@ -5,7 +5,6 @@ import {SuccessResponse} from "$lib/response/success.response";
 
 // @ts-ignore
 export const del: RequestHandler = async ({locals, params}) => {
-    console.log('test')
     if (Object.keys(locals).length === 0) return new ErrorResponse(401, 'Unauthorized');
     const quantity = parseInt(params.quantity) ?? 1;
     const articleId = parseInt(params.articleId);

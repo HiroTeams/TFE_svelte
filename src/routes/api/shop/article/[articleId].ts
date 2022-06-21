@@ -15,8 +15,20 @@ export const get: RequestHandler = async ({params}) => {
                     id: true,
                     username: true
                 }
+            },
+            caddy: {
+                select: {
+                    quantity: true
+                }
             }
         }});
     if (!article) return new ErrorResponse(404, 'Not found', `Article id ${articleId} introuvable`);
+    let inCaddyQuantity = 0;
+    article.caddy.forEach((caddyArticle) => {
+        inCaddyQuantity += caddyArticle.quantity;
+    });
+    delete article.caddy;
+    // @ts-ignore
+    article.inCaddyQuantity = inCaddyQuantity;
     return new SuccessResponse(200, 'OK', article);
 }

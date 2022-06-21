@@ -31,6 +31,27 @@ export const post: RequestHandler = async ({request, locals}) => {
     // @ts-ignore
     const userId = locals.id;
     const articleId = addCaddyDto.articleId;
+
+    const article = await prisma.article.findFirst({where: {id: articleId}, include: {
+            caddy: {
+                select: {
+                    quantity: true
+                }
+            }
+        }});
+    if (!article) return new ErrorResponse(404, 'Not found', `Article id ${articleId} introuvable`);
+    let inCaddyQuantity = 0;
+    article.caddy.forEach((caddyArticle) => {
+        inCaddyQuantity += caddyArticle.quantity;
+    });
+    delete article.caddy;
+    // @ts-ignore
+    article.inCaddyQuantity = inCaddyQuantity;
+
+    // @ts-ignore
+    if (article.inCaddyQuantity + 1 > article.quantity && article.quantity !== -1)
+        return new ErrorResponse(400, 'Bad Request', `L'article est en rupture de stock`);
+
     const caddyEntity = prisma.caddyArticle;
     const userCaddyArticle = await caddyEntity.findFirst({
         where: {

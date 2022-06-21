@@ -1,7 +1,8 @@
 import {BaseDtoAbstact} from "$lib/dto/base-dto.abstact";
-import {IsNotEmpty, IsNumber, IsOptional} from "class-validator";
+import {IsNotEmpty, IsNumber, IsOptional, IsPositive} from "class-validator";
 
 export class AddArticleDto extends BaseDtoAbstact{
+
     @IsNotEmpty()
     name: string;
 
@@ -10,6 +11,7 @@ export class AddArticleDto extends BaseDtoAbstact{
 
     @IsNotEmpty()
     @IsNumber()
+    @IsPositive()
     price: number;
 
     @IsNotEmpty()

@@ -20,9 +20,22 @@ export const get = async ({url}) => {
                     id: true,
                     username: true
                 }
+            },
+            caddy: {
+                select: {
+                    id: true,
+                    quantity: true,
+                    user: {
+                        select: {
+                            updatedAt: true,
+                            id: true
+                        }
+                    }
+                }
             }
         }
     }
+
     let articles;
     if (categoryId){
         // @ts-ignore
@@ -38,5 +51,25 @@ export const get = async ({url}) => {
         // @ts-ignore
         articles = await articleEntity.findMany(args);
     }
+    articles.forEach((article) => {
+        let inCaddyQuantity = 0;
+        const alreadyDeletedUserArticle = [];
+        article.caddy.forEach((caddyArticle) => {
+            const lastUserInteractionTime: Date = caddyArticle.user.updatedAt;
+            const timeNow = new Date();
+            lastUserInteractionTime.setMinutes(lastUserInteractionTime.getMinutes() + 5);
+            if (lastUserInteractionTime > timeNow){
+                inCaddyQuantity += caddyArticle.quantity;
+            } else {
+                const userId = caddyArticle.user.id;
+                if (alreadyDeletedUserArticle.indexOf(userId) === -1){
+                    prisma.caddyArticle.deleteMany({where: {userId: caddyArticle.user.id}}).finally();
+                    alreadyDeletedUserArticle.push(userId);
+                }
+            }
+        });
+        delete article.caddy;
+        article.inCaddyQuantity = inCaddyQuantity;
+    });
     return new SuccessResponse(200, 'OK', articles);
 }

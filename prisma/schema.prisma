@@ -20,9 +20,10 @@ model Article {
   file        String
   categoryId  Int
   userId      Int
-  category    Category       @relation(fields: [categoryId], references: [id])
-  user        User           @relation(fields: [userId], references: [id])
+  category    Category       @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  user        User           @relation(fields: [userId], references: [id], onDelete: Cascade)
   caddy       CaddyArticle[]
+  invoiceArticle       InvoiceArticle[]
 
   @@index([categoryId], map: "Article_categoryId_fkey")
   @@index([userId], map: "Article_userId_fkey")
@@ -35,14 +36,22 @@ model Category {
 }
 
 model User {
-  id       Int           @id @default(autoincrement())
-  email    String        @unique
-  username String        @unique
-  password String
-  salt     String
-  role     Role          @default(client)
-  articles Article[]
-  caddy    CaddyArticle[]
+  updatedAt  DateTime       @updatedAt
+  id         Int            @id @default(autoincrement())
+  email      String         @unique
+  username   String         @unique
+  password   String
+  salt       String
+  role       Role           @default(client)
+  address    String?
+  city       String?
+  country    String?
+  firstName  String?
+  name       String?
+  postalCode String?
+  articles   Article[]
+  caddy      CaddyArticle[]
+  invoice Invoice[]
 }
 
 model CaddyArticle {
@@ -50,11 +59,30 @@ model CaddyArticle {
   userId    Int
   articleId Int
   quantity  Int     @default(0)
-  article   Article @relation(fields: [articleId], references: [id])
-  user      User    @relation(fields: [userId], references: [id])
+  article   Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([articleId], map: "Caddy_articleId_fkey")
   @@index([userId], map: "Caddy_userId_fkey")
+}
+
+model Invoice {
+    createdAt   DateTime   @default(now())
+    id  String @id
+    userId Int
+    isPay Boolean @default(false)
+    user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+    invoiceArticle InvoiceArticle[]
+}
+
+model InvoiceArticle {
+    id        Int     @id @default(autoincrement())
+    invoiceId String
+    articleId Int
+    quantity Int
+    price Int
+    article   Article @relation(fields: [articleId], references: [id])
+    invoice   Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
 }
 
 enum Role {

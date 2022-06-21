@@ -81,7 +81,7 @@
                 </ul>
                 <ul class="form-control">
                     <label for="password" class="bold">Mot de passe</label>
-                    <input type="password" name="password" id="password" placeholder="Entrer le mot de passer">
+                    <input type="password" name="password" id="password" placeholder="Entrer le mot de passe">
                 </ul>
                 <ul class="form-control-checkbox">
                     <input type="checkbox" name="permanent" id="permanent">
@@ -118,7 +118,7 @@
 
 <style lang="scss">
   h2 {
-    font-family: "SyperMercadoOne" !important;
+    font-family: "InterBold" !important;
   }
 
   .font-14 {

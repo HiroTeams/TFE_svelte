@@ -39,8 +39,10 @@
     "class-validator": "^0.13.2",
     "cookie": "^0.4.2",
     "dotenv": "^16.0.0",
+    "html2pdf.js": "^0.10.1",
     "jsonwebtoken": "^8.5.1",
     "mysql": "^2.18.1",
+    "paypal-node-sdk": "^2.0.3",
     "sass": "^1.49.7",
     "sharp": "^0.30.1"
   }
